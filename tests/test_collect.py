@@ -16,7 +16,7 @@ TOP_HTML = """<html><body>
 <li><a href="/wp3/wp-content/uploads/2026/04/map-kusatsu.pdf">草津小学校区おでかけマップ 2026年07月02日</a></li>
 </ul></section>
 <section id="sec-news"><h2>お知らせ</h2><ul>
-<li><time>2026年07月17日</time><a href="https://dohen.or.jp/wp3/wp-content/uploads/2026/07/times18.pdf">庚草タイムス 第18号</a></li>
+<li><time>2026年07月17日</time><a href="https://dohen.or.jp/wp3/wp-content/uploads/2026/07/times18.pdf">庚草タイムス 第18号 暮らしや健康に役立つ情報とセンターからのお知らせです。</a></li>
 <li><a href="/kougo/about">広島市の取り組み</a></li>
 </ul></section></body></html>"""
 
@@ -73,13 +73,15 @@ class CollectTest(unittest.TestCase):
         self.assertEqual(links["map-kougo.pdf"]["date_label"], "2026-07-02")
         self.assertEqual(links["map-kusatsu.pdf"]["title"], "草津小学校区おでかけマップ")
         self.assertEqual(links["times18.pdf"]["date_label"], "2026-07-17")
+        self.assertEqual(links["times18.pdf"]["title"], "庚草タイムス 第18号")
 
     def test_first_run_then_quiet_then_map_change(self):
         first = self.run_once()
         self.assertIn("新しいPDF", first)
         cands = json.loads((self.out / "candidates.json").read_text(encoding="utf-8"))
         matched = {(c["gathering_id"], c["venue_id"]) for c in cands}
-        self.assertIn(("kougo-02", "v02"), matched)          # みどりの家（名前で）
+        self.assertIn(("kougo-02", "v02"), matched)          # 庚午みどりの家
+        self.assertNotIn((None, "v02"), matched)             # 同じ段落で会場だけの候補は重ねない
         self.assertTrue(any(c["matched"] == "広島銀行 庚午支店" for c in cands))  # 会場名で
         self.assertTrue(all(c["status"] == "未確認" for c in cands))
         self.assertFalse(any("おでかけマップ" in (c["source_title"] or "") for c in cands))
@@ -117,6 +119,7 @@ class CollectTest(unittest.TestCase):
             self.assertNotIn("file", rec)
         self.assertEqual((self.out / ".gitignore").read_text() if (self.out / ".gitignore").exists() else "pdf/\ntext/\n", "pdf/\ntext/\n")
         self.assertEqual(collect.redact("講師は佐藤優子先生、中井さん。ごーこちゃん"), "講師は〇〇先生、〇〇さん。ごーこちゃん")
+        self.assertEqual(collect.redact("施設長 岩田 学 氏。名前：大江 亮 職種"), "施設長 〇〇 氏。名前：〇〇 職種")
 
     def test_rematch_refetches_missing_text(self):
         self.run_once()

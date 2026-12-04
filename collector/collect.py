@@ -169,6 +169,8 @@ def extract_pdf_links(html: str, base_url: str, pdf_filter: str | None = None) -
         m = DATE_RE.search(label) or DATE_RE.search(context)
         date = f"{int(m[1]):04d}-{int(m[2]):02d}-{int(m[3]):02d}" if m else None
         title = squash(DATE_RE.sub("", label)) or squash(DATE_RE.sub("", context))[:80]
+        title = re.sub(r"\s+[^\s]*。[^\s]*$", "", title)          # リンクに付いた説明文を外す
+        title = re.sub(r"\s*[（(]PDF[^）)]*[）)]\s*$", "", title)    # 「（PDF 396.1KB）」を外す
         prev = out.get(url)
         if prev is None or (not prev["title"] and title):
             out[url] = {"url": url, "title": title, "date_label": date}
@@ -213,7 +215,8 @@ def load_targets(cfg: dict, root: Path) -> tuple[list[dict], str]:
     venues = {v["id"]: v for v in data.get("venues", [])}
     targets: list[dict] = []
     for g in data.get("gatherings", []):
-        keys = overrides.get(g["id"], overrides.get(g["name"], [g["name"]]))
+        onorm = {norm(k): v for k, v in overrides.items() if not k.startswith("_")}
+        keys = overrides.get(g["id"], onorm.get(norm(g["name"]), [g["name"]]))
         keys = [norm(k) for k in keys if len(norm(k)) >= 3]
         if keys:
             targets.append({"gathering_id": g["id"], "venue_id": g.get("venue_id"),
@@ -228,12 +231,14 @@ def load_targets(cfg: dict, root: Path) -> tuple[list[dict], str]:
     return targets, str(src.relative_to(root))
 
 
-_NAME_RE = re.compile(r"[一-龥々ァ-ヶー]{1,6}(?=\s*(?:さん|氏|先生|様|くん|ちゃん)(?![一-龥]))")
+_NAME_RE = re.compile(r"[一-龥々ァ-ヶー]{1,5}(?:[ 　][一-龥々ァ-ヶー〇]{1,5})?(?=\s*(?:さん|氏|先生|様|くん|ちゃん)(?![一-龥]))")
+_LABELED_NAME_RE = re.compile(r"((?:名前|氏名|執筆|文責|担当|撮影)\s*[:：]\s*)[一-龥々ァ-ヶー]{1,5}(?:[ 　][一-龥々ァ-ヶー]{1,5})?")
 _KEEP = {"ごーこ", "つーさ", "地域の", "職員の", "講師の", "皆", "皆様", "皆さん"}
 
 
 def redact(s: str) -> str:
     """公開リポジトリと Issue に人の名前を出さないよう、「〇〇さん」などの名前を伏せる。"""
+    s = _LABELED_NAME_RE.sub(lambda m: m[1] + "〇〇", s)
     return _NAME_RE.sub(lambda m: m[0] if m[0] in _KEEP else "〇〇", s)
 
 
@@ -241,11 +246,15 @@ def find_candidates(text: str, targets: list[dict], source: dict) -> list[dict]:
     paras = paragraphs(text)
     normed = [norm(p) for p in paras]
     found = []
+    order = sorted(targets, key=lambda t: t["gathering_id"] is None)  # 集まりを先、会場を後
     for i, n in enumerate(normed):
-        for t in targets:
+        hit_venues = set()
+        for t in order:
             hit = next((k for k in t["keys"] if k in n), None)
-            if not hit:
+            if not hit or (t["gathering_id"] is None and t["venue_id"] in hit_venues):
                 continue
+            if t["gathering_id"] and t["venue_id"]:
+                hit_venues.add(t["venue_id"])
             excerpt = paras[i]
             if len(norm(excerpt)) < 60 and i + 1 < len(paras):  # 見出しだけなら次の段落も
                 excerpt += "\n" + paras[i + 1]
