@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おでかけ地図 A3印刷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sheets.css">
+<style>
+  @page { size: A3 landscape; margin: 0; }
+  html, body { margin: 0; }
+  body { background: #EEF2EC; font-family: 'Zen Maru Gothic', 'BIZ UDPGothic', 'Yu Gothic', 'Meiryo', sans-serif; color: #1a1a1a; }
+  .bar { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 3px solid #1F5F4A; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .bar h1 { margin: 0; font-size: 22px; color: #1F5F4A; flex: 1 1 260px; }
+  .bar h1 small { display: block; font-size: 14px; color: #444; font-weight: 700; }
+  .go { font: inherit; font-size: 26px; font-weight: 900; color: #fff; background: #C2410C; border: 0; border-radius: 16px; padding: 14px 34px; cursor: pointer; min-height: 64px; display: inline-flex; align-items: center; gap: 12px; }
+  .go:hover { background: #9A3412; }
+  .go:focus-visible, .sub:focus-visible, input:focus-visible { outline: 3px solid #1F5F4A; outline-offset: 2px; }
+  .opts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 16px; font-weight: 700; }
+  .opts input[type=date] { font: inherit; font-size: 18px; padding: 6px 8px; border: 2px solid #1F5F4A; border-radius: 8px; }
+  .opts label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .opts input[type=checkbox] { width: 22px; height: 22px; accent-color: #1F5F4A; }
+  .sub { font: inherit; font-size: 16px; font-weight: 700; color: #1F5F4A; background: #fff; border: 2px solid #1F5F4A; border-radius: 10px; padding: 8px 14px; cursor: pointer; text-decoration: none; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; }
+  .sub:hover { background: #E3F0DF; }
+  .note { font-size: 14px; color: #444; }
+  .hint { max-width: 1587px; margin: 14px auto 0; padding: 0 20px; font-size: 15px; line-height: 1.6; color: #333; }
+  #sheets { max-width: 1587px; margin: 16px auto 40px; padding: 0 20px; display: flex; flex-direction: column; gap: 24px; }
+  .frame { overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.15); background: #fff; }
+  .frame > .sheet { transform-origin: top left; }
+  .none { font-size: 18px; }
+  dialog { border: 0; border-radius: 16px; padding: 24px; width: min(560px, 92vw); box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+  dialog::backdrop { background: rgba(0,0,0,.35); }
+  dialog h2 { margin: 0 0 8px; color: #1F5F4A; }
+  dialog label { display: block; font-weight: 700; margin-top: 12px; }
+  dialog textarea, dialog input { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 8px; border: 2px solid #8FB3A2; border-radius: 8px; margin-top: 4px; }
+  dialog .row { display: flex; gap: 12px; justify-content: flex-end; margin-top: 16px; }
+  @media print {
+    body { background: #fff; }
+    .bar, .hint, dialog { display: none !important; }
+    #sheets { margin: 0; padding: 0; gap: 0; max-width: none; display: block; }
+    .frame { width: auto !important; height: auto !important; box-shadow: none; overflow: visible; break-after: page; page-break-after: always; }
+    .frame:last-child { break-after: auto; page-break-after: auto; }
+    .frame > .sheet { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>おでかけ地図 A3印刷<small>荒木脳神経外科病院　掲示・お渡し用</small></h1>
+  <button class="go" id="print" type="button">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+    A3で印刷する
+  </button>
+  <div class="opts">
+    <span>印刷する紙</span>
+    <label><input type="checkbox" id="pick1" checked>1 地図</label>
+    <label><input type="checkbox" id="pick2" checked>2 今月</label>
+    <label><input type="checkbox" id="pick3" checked>3 今日と明日</label>
+  </div>
+  <div class="opts">
+    <label for="date">日付</label>
+    <input type="date" id="date">
+    <span id="dateNote" class="note"></span>
+    <button class="sub" id="today" type="button">今日に戻す</button>
+  </div>
+  <div class="opts">
+    <button class="sub" id="reportOpen" type="button">間違いを知らせる</button>
+    <a class="sub" href="edit.html">データを直す</a>
+    <span id="dataNote" class="note"></span>
+  </div>
+</div>
+<p class="hint">印刷の画面が開いたら、プリンターを選んで「印刷」を押すだけです。用紙はA3・横に決めてあります。うまくいかないときは、印刷の画面で「用紙サイズ：A3」「余白：なし」「背景のグラフィック：オン」になっているか確かめてください。</p>
+<main id="sheets"><p class="none">読み込んでいます…</p></main>
+
+<dialog id="reportDlg">
+  <form id="reportForm">
+    <h2>間違いを知らせる</h2>
+    <p class="note">日時や場所が違う、もう開かれていない、などを書いてください。担当者が確かめて直します。</p>
+    <label for="reportText">どこが違いますか</label>
+    <textarea id="reportText" rows="5" required></textarea>
+    <label for="reportName">お名前・部署（なくても大丈夫です）</label>
+    <input id="reportName" type="text" autocomplete="off">
+    <p id="reportMsg" class="note" role="status"></p>
+    <div class="row">
+      <button class="sub" type="button" id="reportCancel">やめる</button>
+      <button class="go" type="submit" style="font-size:18px;min-height:48px;padding:8px 20px">送る</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="schedule.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おでかけ地図 データを直す</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --green: #1F5F4A; --soft: #E3F0DF; --rule: #B9D3C5; --orange: #C2410C; --ink: #1a1a1a; --sub: #4a4a4a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F4F7F2; color: var(--ink); font-family: 'Zen Maru Gothic', 'BIZ UDPGothic', 'Yu Gothic', 'Meiryo', sans-serif; font-size: 17px; line-height: 1.5; }
+  header { background: #fff; border-bottom: 3px solid var(--green); padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  header h1 { margin: 0; font-size: 24px; color: var(--green); flex: 1 1 240px; }
+  header h1 small { display: block; font-size: 14px; color: var(--sub); }
+  a.btn, button { font: inherit; font-weight: 700; border-radius: 10px; min-height: 44px; padding: 8px 16px; cursor: pointer; border: 2px solid var(--green); background: #fff; color: var(--green); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  button.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
+  button.primary:disabled { background: #b9b9b9; border-color: #b9b9b9; cursor: default; }
+  button.danger { color: #9A3412; border-color: #9A3412; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  nav.tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 20px 0; max-width: 1200px; margin: 0 auto; }
+  nav.tabs button[aria-selected=true] { background: var(--green); color: #fff; }
+  main { max-width: 1200px; margin: 0 auto; padding: 16px 20px 160px; }
+  .help { background: #fff; border-left: 0; border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; color: var(--sub); font-size: 16px; }
+  .search { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .search input[type=text] { flex: 1 1 260px; width: auto; }
+  .search .checks { display: inline-flex; align-items: center; gap: 6px; }
+  input[type=text], input[type=number], select, textarea { font: inherit; font-size: 17px; padding: 7px 10px; border: 2px solid #9DBDAD; border-radius: 8px; background: #fff; min-height: 44px; width: 100%; }
+  textarea { min-height: 70px; }
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .item { background: #fff; border-radius: 14px; border: 2px solid transparent; }
+  .item.changed { border-color: var(--orange); }
+  .item.off { opacity: .65; }
+  .item summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; min-height: 44px; }
+  .item summary::-webkit-details-marker { display: none; }
+  .item summary b { font-size: 19px; }
+  .item summary .meta { color: var(--sub); font-size: 15px; }
+  .tag { font-size: 13px; font-weight: 900; border-radius: 6px; padding: 1px 8px; background: var(--soft); color: var(--green); }
+  .tag.warn { background: #FDE7D9; color: #9A3412; }
+  .form { padding: 4px 16px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px 18px; }
+  .form .wide { grid-column: 1 / -1; }
+  .form label.f { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 15px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .checks label { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; min-height: 36px; cursor: pointer; }
+  .checks input { width: 20px; height: 20px; accent-color: var(--green); }
+  .rule { border: 2px solid var(--rule); border-radius: 12px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 8px; }
+  .rule select { width: auto; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-weight: 700; font-size: 15px; padding: 0; margin-bottom: 4px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .savebar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 3px solid var(--orange); padding: 12px 20px; display: none; z-index: 10; }
+  .savebar.show { display: block; }
+  .savebar .in { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+  .savebar input { width: auto; flex: 1 1 200px; }
+  .savebar strong { color: var(--orange); }
+  #status { font-weight: 700; }
+  .ok { color: var(--green); } .ng { color: #9A3412; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { background: var(--soft); font-size: 15px; }
+  .table-wrap { overflow-x: auto; }
+  .pinmap { position: relative; width: 310px; height: 435px; border-radius: 12px; overflow: hidden; background: var(--soft); cursor: crosshair; border: 2px solid var(--rule); }
+  .pinmap img { width: 310px; height: 435px; display: block; pointer-events: none; }
+  .pinmap .dot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 2px #fff; pointer-events: none; }
+  .pinmap .other { background: #9AA59F; width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+  .muted { color: var(--sub); font-size: 15px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>データを直す<small>おでかけ地図の集まり・場所。直したら下の「保存する」を押してください。</small></h1>
+  <a class="btn" href="./">← 印刷ページへ</a>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="g" aria-selected="true">集まり</button>
+  <button role="tab" data-tab="v" aria-selected="false">場所</button>
+  <button role="tab" data-tab="h" aria-selected="false">変更の記録・元に戻す</button>
+  <button role="tab" data-tab="r" aria-selected="false">修正のお願い <span id="repCount"></span></button>
+</nav>
+<main>
+  <section id="tab-g">
+    <p class="help">名前を押すと、直す欄が開きます。日時や会費が変わったときはここを直します。印刷に出したくない集まりは「印刷に出す」を外してください。</p>
+    <div class="search"><input type="text" id="q" placeholder="名前や場所でさがす" aria-label="さがす"><label class="checks"><input type="checkbox" id="showHidden">印刷に出していないものも見る</label><button type="button" id="addG">＋ 集まりを足す</button></div>
+    <div class="list" id="gList"></div>
+  </section>
+  <section id="tab-v" hidden>
+    <p class="help">地図の番号が同じ場所は、地図では1つの印になります。地図の位置は、右の小さな地図を押して決めます。</p>
+    <div class="search"><button type="button" id="addV">＋ 場所を足す</button></div>
+    <div class="list" id="vList"></div>
+  </section>
+  <section id="tab-h" hidden>
+    <p class="help">保存するたびに、その時のデータがまるごと残ります。間違えて保存したときは、前の版の「この版に戻す」を押してください。戻したことも記録に残るので、さらに戻すこともできます。</p>
+    <div class="table-wrap"><table><thead><tr><th>日時</th><th>直した人</th><th>ひとこと</th><th></th></tr></thead><tbody id="hList"><tr><td colspan="4">読み込んでいます…</td></tr></tbody></table></div>
+  </section>
+  <section id="tab-r" hidden>
+    <p class="help">印刷ページの「間違いを知らせる」から届いたものです。直したら「対応した」を押してください。</p>
+    <div class="table-wrap"><table><thead><tr><th>日時</th><th>内容</th><th>送った人</th><th></th></tr></thead><tbody id="rList"><tr><td colspan="4">読み込んでいます…</td></tr></tbody></table></div>
+  </section>
+</main>
+<div class="savebar" id="savebar">
+  <div class="in">
+    <strong id="dirtyNote">まだ保存していない変更があります</strong>
+    <input type="text" id="author" placeholder="直した人の名前（必須）" aria-label="直した人の名前">
+    <input type="text" id="message" placeholder="何を直したか（例：庚午カフェの時間を変更）" aria-label="何を直したか">
+    <button type="button" class="primary" id="save">保存する</button>
+    <button type="button" id="discard">変更をやめる</button>
+    <span id="status" role="status"></span>
+  </div>
+</div>
+<script src="schedule.js"></script>
+<script src="edit.js"></script>
+</body>
+</html>
