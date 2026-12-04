@@ -257,7 +257,8 @@
   }
 
   function loadData() {
-    return fetch('api/data', { cache: 'no-store' }).then(function (r) {
+    var api = window.ODEKAKE_API;
+    return (api ? fetch(api + '/api/data', { cache: 'no-store' }) : Promise.reject()).then(function (r) {
       if (!r.ok) throw new Error('api ' + r.status);
       return r.json();
     }).catch(function () {
@@ -273,11 +274,11 @@
     document.getElementById('reportForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var text = document.getElementById('reportText').value.trim();
-      var name = document.getElementById('reportName').value.trim();
       var msg = document.getElementById('reportMsg');
       if (!text) { msg.textContent = '内容を書いてください。'; return; }
+      if (!window.ODEKAKE_API) { msg.textContent = 'いまは送れません。支援センターか担当者に直接お知らせください。'; return; }
       msg.textContent = '送っています…';
-      fetch('api/reports', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, name: name }) })
+      fetch(window.ODEKAKE_API + '/api/reports', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text }) })
         .then(function (r) { if (!r.ok) throw new Error(); msg.textContent = '送りました。ありがとうございます。'; document.getElementById('reportText').value = ''; setTimeout(function () { dlg.close(); msg.textContent = ''; }, 1500); })
         .catch(function () { msg.textContent = '送れませんでした。時間をおいてもう一度お試しください。'; });
     });

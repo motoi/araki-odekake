@@ -2,7 +2,8 @@
 (function () {
   'use strict';
   var S = window.Schedule;
-  var ORIG = null, DATA = null, API = true;
+  var ORIG = null, DATA = null, BASE = window.ODEKAKE_API || '', API = !!BASE;
+  function api(path) { return BASE + '/api/' + path; }
   var $ = function (id) { return document.getElementById(id); };
 
   function esc(s) {
@@ -22,7 +23,7 @@
 
   // ---------- 読み込み ----------
   function load() {
-    return fetch('api/data', { cache: 'no-store' }).then(function (r) {
+    return (API ? fetch(api('data'), { cache: 'no-store' }) : Promise.reject()).then(function (r) {
       if (!r.ok) throw new Error();
       return r.json();
     }).catch(function () {
@@ -241,11 +242,11 @@
   // ---------- 保存 ----------
   function saveAll() {
     var author = $('author').value.trim();
-    if (!author) { status('直した人の名前を書いてください。', false); $('author').focus(); return; }
+    if (!/[A-Za-z]/.test(author)) { status('直した人のイニシャル（例 TA）を書いてください。', false); $('author').focus(); return; }
     if (!API) { status('いまは保存できません（保存の仕組みにつながっていません）。', false); return; }
     $('save').disabled = true; status('保存しています…', true);
     try { localStorage.setItem('author', author); } catch (e) { /* なくてもよい */ }
-    fetch('api/data', {
+    fetch(api('data'), {
       method: 'PUT', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ data: DATA, author: author, message: $('message').value.trim(), base_version: ORIG.version || 'seed' }),
     }).then(function (r) { return r.json().then(function (b) { return { ok: r.ok, b: b }; }); })
@@ -263,21 +264,21 @@
 
   // ---------- 変更の記録 ----------
   function loadHistory() {
-    if (!API) { $('hList').innerHTML = '<tr><td colspan="4">保存の仕組みにつながっていないため、記録はまだありません。</td></tr>'; return; }
-    fetch('api/history', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (list) {
-      if (!list.length) { $('hList').innerHTML = '<tr><td colspan="4">まだ一度も保存されていません。</td></tr>'; return; }
+    if (!API) { $('hList').innerHTML = '<tr><td colspan="3">保存の仕組みにつながっていないため、記録はまだありません。</td></tr>'; return; }
+    fetch(api('history'), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (list) {
+      if (!list.length) { $('hList').innerHTML = '<tr><td colspan="3">まだ一度も保存されていません。</td></tr>'; return; }
       $('hList').innerHTML = list.map(function (h, i) {
-        return '<tr><td>' + esc(fmtAt(h.at)) + (i === 0 ? '<br><span class="tag">いまの版</span>' : '') + '</td><td>' + esc(h.author) + '</td><td>' + esc(h.message) + '</td><td>' +
+        return '<tr><td>' + esc(fmtAt(h.at)) + (i === 0 ? '<br><span class="tag">いまの版</span>' : '') + '</td><td>' + esc(h.message) + '</td><td>' +
           (i === 0 ? '' : '<button type="button" data-id="' + esc(h.id) + '" data-at="' + esc(fmtAt(h.at)) + '">この版に戻す</button>') + '</td></tr>';
       }).join('');
-    }).catch(function () { $('hList').innerHTML = '<tr><td colspan="4">読み込めませんでした。</td></tr>'; });
+    }).catch(function () { $('hList').innerHTML = '<tr><td colspan="3">読み込めませんでした。</td></tr>'; });
   }
   function onRestore(e) {
     var b = e.target.closest('button[data-id]'); if (!b) return;
     var author = $('author').value.trim() || (function () { try { return localStorage.getItem('author') || ''; } catch (x) { return ''; } })();
-    author = prompt(b.dataset.at + ' の版に戻します。あなたの名前を書いてください。', author);
+    author = prompt(b.dataset.at + ' の版に戻します。あなたのイニシャル（例 TA）を書いてください。', author);
     if (!author) return;
-    fetch('api/restore', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: b.dataset.id, author: author }) })
+    fetch(api('restore'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: b.dataset.id, author: author }) })
       .then(function (r) { return r.json().then(function (x) { return { ok: r.ok, b: x }; }); })
       .then(function (res) {
         if (!res.ok) { alert(res.b.error || '戻せませんでした。'); return; }
@@ -287,19 +288,19 @@
 
   // ---------- 修正のお願い ----------
   function loadReports() {
-    if (!API) { $('rList').innerHTML = '<tr><td colspan="4">保存の仕組みにつながっていないため、表示できません。</td></tr>'; return; }
-    fetch('api/reports', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (list) {
+    if (!API) { $('rList').innerHTML = '<tr><td colspan="3">保存の仕組みにつながっていないため、表示できません。</td></tr>'; return; }
+    fetch(api('reports'), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (list) {
       var open = list.filter(function (x) { return !x.done; }).length;
       $('repCount').textContent = open ? '（' + open + '件）' : '';
       $('rList').innerHTML = list.length ? list.map(function (x) {
-        return '<tr' + (x.done ? ' style="opacity:.55"' : '') + '><td>' + esc(fmtAt(x.at)) + '</td><td style="white-space:pre-wrap">' + esc(x.text) + '</td><td>' + esc(x.name || '') + '</td><td>' +
+        return '<tr' + (x.done ? ' style="opacity:.55"' : '') + '><td>' + esc(fmtAt(x.at)) + '</td><td style="white-space:pre-wrap">' + esc(x.text) + '</td><td>' +
           '<button type="button" data-rid="' + esc(x.id) + '" data-done="' + (x.done ? '0' : '1') + '">' + (x.done ? '未対応にもどす' : '対応した') + '</button></td></tr>';
-      }).join('') : '<tr><td colspan="4">届いているものはありません。</td></tr>';
-    }).catch(function () { $('rList').innerHTML = '<tr><td colspan="4">読み込めませんでした。</td></tr>'; });
+      }).join('') : '<tr><td colspan="3">届いているものはありません。</td></tr>';
+    }).catch(function () { $('rList').innerHTML = '<tr><td colspan="3">読み込めませんでした。</td></tr>'; });
   }
   function onReport(e) {
     var b = e.target.closest('button[data-rid]'); if (!b) return;
-    fetch('api/reports/done', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: b.dataset.rid, done: b.dataset.done === '1' }) })
+    fetch(api('reports/done'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: b.dataset.rid, done: b.dataset.done === '1' }) })
       .then(loadReports);
   }
 

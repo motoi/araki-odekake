@@ -1,0 +1,12 @@
+# 保存の中継役。デプロイ：npx wrangler deploy --config worker/wrangler.toml
+name = "araki-odekake"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[vars]
+GITHUB_REPO = "OWNER/araki-odekake"
+GITHUB_BRANCH = "main"
+DATA_PATH = "public/data/gatherings.json"
+ALLOW_ORIGIN = "https://OWNER.github.io"
+
+# GITHUB_TOKEN は secret にする：npx wrangler secret put GITHUB_TOKEN --config worker/wrangler.toml

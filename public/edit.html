@@ -88,24 +88,25 @@
     <div class="list" id="vList"></div>
   </section>
   <section id="tab-h" hidden>
-    <p class="help">保存するたびに、その時のデータがまるごと残ります。間違えて保存したときは、前の版の「この版に戻す」を押してください。戻したことも記録に残るので、さらに戻すこともできます。</p>
-    <div class="table-wrap"><table><thead><tr><th>日時</th><th>直した人</th><th>ひとこと</th><th></th></tr></thead><tbody id="hList"><tr><td colspan="4">読み込んでいます…</td></tr></tbody></table></div>
+    <p class="help">保存するたびに、その時のデータがまるごと残ります（GitHub に公開で残るので、名前ではなくイニシャルだけ記録します）。間違えて保存したときは、前の版の「この版に戻す」を押してください。戻したことも記録に残るので、さらに戻すこともできます。</p>
+    <div class="table-wrap"><table><thead><tr><th>日時</th><th>何を直したか（イニシャル）</th><th></th></tr></thead><tbody id="hList"><tr><td colspan="3">読み込んでいます…</td></tr></tbody></table></div>
   </section>
   <section id="tab-r" hidden>
     <p class="help">印刷ページの「間違いを知らせる」から届いたものです。直したら「対応した」を押してください。</p>
-    <div class="table-wrap"><table><thead><tr><th>日時</th><th>内容</th><th>送った人</th><th></th></tr></thead><tbody id="rList"><tr><td colspan="4">読み込んでいます…</td></tr></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>日時</th><th>内容</th><th></th></tr></thead><tbody id="rList"><tr><td colspan="3">読み込んでいます…</td></tr></tbody></table></div>
   </section>
 </main>
 <div class="savebar" id="savebar">
   <div class="in">
     <strong id="dirtyNote">まだ保存していない変更があります</strong>
-    <input type="text" id="author" placeholder="直した人の名前（必須）" aria-label="直した人の名前">
+    <input type="text" id="author" placeholder="イニシャル（例 TA・必須）" aria-label="直した人のイニシャル" maxlength="4" style="flex:0 1 190px">
     <input type="text" id="message" placeholder="何を直したか（例：庚午カフェの時間を変更）" aria-label="何を直したか">
     <button type="button" class="primary" id="save">保存する</button>
     <button type="button" id="discard">変更をやめる</button>
     <span id="status" role="status"></span>
   </div>
 </div>
+<script src="config.js"></script>
 <script src="schedule.js"></script>
 <script src="edit.js"></script>
 </body>

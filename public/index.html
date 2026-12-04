@@ -77,11 +77,9 @@
 <dialog id="reportDlg">
   <form id="reportForm">
     <h2>間違いを知らせる</h2>
-    <p class="note">日時や場所が違う、もう開かれていない、などを書いてください。担当者が確かめて直します。</p>
+    <p class="note">日時や場所が違う、もう開かれていない、などを書いてください。担当者が確かめて直します。<br><strong>書いた内容はインターネットで公開されます。</strong>患者さんやご自分の名前など、個人のことは書かないでください。</p>
     <label for="reportText">どこが違いますか</label>
     <textarea id="reportText" rows="5" required></textarea>
-    <label for="reportName">お名前・部署（なくても大丈夫です）</label>
-    <input id="reportName" type="text" autocomplete="off">
     <p id="reportMsg" class="note" role="status"></p>
     <div class="row">
       <button class="sub" type="button" id="reportCancel">やめる</button>
@@ -90,6 +88,7 @@
   </form>
 </dialog>
 
+<script src="config.js"></script>
 <script src="schedule.js"></script>
 <script src="app.js"></script>
 </body>
