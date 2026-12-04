@@ -1,0 +1,18 @@
+name: 情報収集プログラムのテスト
+on:
+  pull_request:
+    paths: ['collector/**', 'tests/test_collect.py', '.github/workflows/collect*.yml']
+  push:
+    branches: [main]
+    paths: ['collector/**', 'tests/test_collect.py']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils fonts-wqy-zenhei
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install reportlab==4.2.5
+      - run: python3 -m unittest discover -s tests -p "test_*.py" -v
