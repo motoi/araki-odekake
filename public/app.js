@@ -158,7 +158,7 @@
       '<div class="sec" style="margin-top:16px"><h2 class="sec-h">この日だけの集まり<small>月に1〜3回。日付の早い順</small></h2>' +
       (days.length ? '<div class="special">' + special + '</div>' : '<div class="empty">この月はありません。</div>') + '</div>' +
       '</div></div>' +
-      foot('年末年始・祝日のお休みはこちらへ', '日付は「第1火曜」などの決まりを' + y + '年' + (m + 1) + '月に当てはめたもの。祝日や年末年始の休みは元の資料に書かれていません。番号のない集まりは場所の記載なし。年に数回の集まりは省いています。出典：' + DATA.center.name + sourceLine() + '。', 2) +
+      foot('年末年始・祝日のお休みはこちらへ', '日付は「第1火曜」などの決まりを' + y + '年' + (m + 1) + '月に当てはめたもの。祝日や年末年始の休みは元の資料に書かれていません。番号のない集まりは場所の記載なし。年に数回の集まりは省いています。※は元の表で場所の欄が空いていて、前の行と同じ会場と読んだもの（要確認）。出典：' + DATA.center.name + sourceLine() + '。', 2) +
       '</section>';
   }
 
@@ -203,7 +203,7 @@
       '<div class="td-next"><h2 class="td-h">明日　' + esc(jpDate(tmr)) + '</h2><div class="next-list' + (tmrList.length > 5 ? ' compact' : '') + '">' + (next || '<div class="empty">明日はありません。</div>') + '</div>' +
       '<div class="next-help"><b>場所がわからないときは</b>オレンジの番号は、1枚目の地図の番号と同じです。</div></div>' +
       '</div></div></div>' +
-      foot('はじめて行くときの相談', '入会が必要な集まりや、休みの日があります。祝日や年末年始のお休みは元の資料に書かれていません。※は元の表で場所の欄が空いていて、前の行と同じ会場と読んだもの（要確認）。距離は病院からの直線距離です。出典：' + DATA.center.name + sourceLine() + '。', 3) +
+      foot('はじめて行くときの相談', '行く前に、センターに電話で確かめてください。出典：' + DATA.center.name + sourceLine() + '。', 3) +
       '</section>';
   }
 
