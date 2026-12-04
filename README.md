@@ -44,19 +44,12 @@ GitHub Pages（public/ をそのまま公開）── データは public/data/g
 
 ## 公開のしかた（最初の1回）
 
-1. **GitHub Pages**：リポジトリの Settings → Pages → Source を「GitHub Actions」にする。`main` に push すると公開される。
-2. **GitHub の鍵**：Settings → Developer settings → Fine-grained tokens で、このリポジトリだけに Contents（読み書き）・Issues（読み書き）・Actions（読み書き）を許したトークンを作る。
-3. **中継役**：Cloudflare の無料アカウントで
-   ```sh
-   npm install
-   npx wrangler login
-   npx wrangler secret put GITHUB_TOKEN --config worker/wrangler.toml   # 2. のトークンを貼る
-   npm run relay:deploy
-   ```
-   `worker/wrangler.toml` の `GITHUB_REPO` と `ALLOW_ORIGIN` は先に書き換える。
-4. 表示された `https://araki-odekake.○○.workers.dev` を `public/config.js` に書いて push する。
-5. Issue のラベル「修正のお願い」を作っておく。
-6. 公開された `https://○○.github.io/araki-odekake/` を、病院のパソコンのデスクトップに Edge のショートカットとして置く。
+1. **GitHub Pages**：Settings → Pages → Build and deployment の Source を「GitHub Actions」にする。`main` に push すると `https://motoi.github.io/araki-odekake/` に公開される。
+2. **GitHub の鍵**：Settings（アカウント）→ Developer settings → Fine-grained tokens で、このリポジトリだけに Contents・Issues・Actions の読み書きを許したトークンを作る。
+3. **Cloudflare**：無料アカウントを作り、My Profile → API Tokens で「Edit Cloudflare Workers」テンプレートのトークンを作る。アカウント ID は Workers & Pages の画面の右側に出ている。
+4. このリポジトリの Settings → Secrets and variables → Actions に `CLOUDFLARE_API_TOKEN`・`CLOUDFLARE_ACCOUNT_ID`・`RELAY_GITHUB_TOKEN`（2. のトークン）を入れ、Actions の「保存の中継役を公開する」を実行する。
+5. 出てきた `https://araki-odekake.○○.workers.dev` を `public/config.js` に書く。
+6. 公開された印刷ページを、病院のパソコンのデスクトップに Edge のショートカットとして置く。
 
 ## 手元で動かす
 
