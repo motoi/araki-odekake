@@ -16,3 +16,28 @@ jobs:
           python-version: "3.12"
       - run: pip install reportlab==4.2.5
       - run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+  # 本物のサイトを1回だけ読んで、届くか・リンクを拾えるかを確かめる（保存も Issue もしない）
+  live-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 collector/collect.py
+      - name: 結果
+        run: |
+          python3 - <<'PY'
+          import json
+          m = json.load(open("data/collector/manifest.json", encoding="utf-8"))
+          print("pages:", json.dumps(m["pages"], ensure_ascii=False, indent=1))
+          for u, r in m["pdfs"].items():
+              print(r.get("kind"), r.get("date_label"), r.get("title"), r.get("text_chars"), u)
+          c = json.load(open("data/collector/candidates.json", encoding="utf-8"))
+          print("candidates:", len(c))
+          for x in c[:40]:
+              print("-", x["gathering_id"], x["venue_id"], x["matched"], "|", x["source_title"], "|", x["excerpt"][:80].replace("\n", " "))
+          PY
