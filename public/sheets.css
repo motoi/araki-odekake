@@ -158,3 +158,46 @@
 .next-r { font-size: 16px; color: var(--green); font-weight: 700; }
 .next-help { margin-top: auto; background: var(--green-soft); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.5; }
 .next-help b { font-size: 18px; font-weight: 900; color: var(--green); }
+
+/* ---- 磨き（2026-12） ---- */
+/* 1枚目：集まりを1つずつ札にする */
+.place-acts { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+.act { display: inline-flex; align-items: baseline; gap: 6px; background: #F3F7F1; border-radius: 6px; padding: 1px 8px; font-size: 15px; line-height: 1.45; }
+.act b { font-weight: 700; }
+.act .when { font-size: 13px; font-weight: 900; color: var(--green); white-space: nowrap; }
+.place-dist { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
+.place-dist small { font-size: 12px; font-weight: 500; color: var(--sub); }
+/* 2枚目：お金の表示を途中で折り返さない。この日だけは「時間・番号・会費」と「名前」の2段 */
+.free, .fee { white-space: nowrap; }
+.sev { display: flex; flex-direction: column; gap: 1px; }
+.sev-t { display: flex; align-items: center; gap: 6px; }
+.sev strong { line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+/* 3枚目：手書き欄を控えめに */
+.memo { border: 1.5px solid #C9D6CE; background: #FAFCF9; }
+.memo b { color: var(--green); font-weight: 700; }
+.memo i { border-bottom-color: #B5B5B5; }
+
+/* ---- 2枚目 カレンダー案（?month=cal） ---- */
+.sheet[data-cal] .week { display: flex; flex-direction: column; gap: 0; border-top: 2px solid var(--green); }
+.wrow { display: flex; align-items: flex-start; gap: 14px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.wrow-d { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: var(--green); color: #fff; font-size: 19px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.wrow.sat .wrow-d { background: #2F6690; } .wrow.sun .wrow-d { background: #B4442B; }
+.wrow-items { flex: 1; display: flex; flex-wrap: wrap; gap: 4px 18px; padding-top: 4px; }
+.wi { display: inline-flex; align-items: center; gap: 5px; font-size: 16px; line-height: 1.4; white-space: nowrap; }
+.wi > b { font-weight: 900; color: var(--green); }
+.wi > span:not(.pin):not(.free) { font-weight: 700; }
+.wi .free { font-size: 12px; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-left: 1px solid var(--rule); border-top: 1px solid var(--rule); }
+.cal-h { text-align: center; font-size: 16px; font-weight: 900; padding: 4px 0; background: var(--green-soft); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.cal-h.sat { color: #2F6690; } .cal-h.sun { color: #B4442B; }
+.cal-c { min-height: 96px; padding: 4px 6px 6px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 3px; }
+.cal-c.off { background: #F6F6F4; }
+.cal-c.today { background: #FFF8D6; box-shadow: inset 0 0 0 3px var(--yellow); }
+.cal-d { font-size: 20px; font-weight: 900; line-height: 1.1; display: flex; align-items: center; gap: 6px; }
+.cal-c.sat .cal-d { color: #2F6690; } .cal-c.sun .cal-d { color: #B4442B; }
+.cal-d em { font-style: normal; background: var(--green); color: #fff; border-radius: 6px; padding: 0 6px; font-size: 12px; }
+.cev { display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; font-size: 15px; line-height: 1.4; }
+.pin-20 { width: 20px; height: 20px; font-size: 11px; }
+.cev > b { font-weight: 900; color: var(--green); }
+.cev > span:not(.pin):not(.free) { font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
+.cev .free { font-size: 12.5px; padding: 0 4px; }

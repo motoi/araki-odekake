@@ -23,6 +23,8 @@
     if (!v) return '場所は支援センターへ';
     return v.name + (g.venue_inferred ? '※' : '');
   }
+  function walkMin(m) { return Math.max(1, Math.round(m / 60)); }
+  var Q = new URLSearchParams(location.search);
   function visible() { return DATA.gatherings.filter(function (g) { return !g.hidden; }); }
   function sourceLine() {
     return DATA.sources.map(function (s) { return '「' + s.name + '」'; }).join('') + '（' +
@@ -63,7 +65,7 @@
     list.forEach(function (p) {
       p.acts = vis.filter(function (g) { return p.ids.indexOf(g.venue_id) >= 0; }).map(function (g) {
         var lab = S.rulesLabel(g, true);
-        return g.name + (lab ? '（' + lab + '）' : '');
+        return '<span class="act"><b>' + esc(g.name) + '</b>' + (lab ? '<span class="when">' + esc(lab) + '</span>' : '') + '</span>';
       });
     });
     list = list.filter(function (p) { return p.acts.length; });
@@ -74,8 +76,8 @@
 
     function place(p) {
       return '<div class="place">' + pinHtml(p.pin, 34) + '<div class="place-main"><div class="place-top"><span class="place-name">' + esc(p.names.join('・')) + '</span>' +
-        (p.dist ? '<span class="place-dist">約' + p.dist + 'm</span>' : '') + '</div>' +
-        '<div class="place-addr">' + esc(p.addr) + '</div><div class="place-acts">' + esc(p.acts.join('、')) + '</div></div></div>';
+        (p.dist ? '<span class="place-dist">歩いて約' + walkMin(p.dist) + '分<small>' + p.dist + 'm</small></span>' : '') + '</div>' +
+        '<div class="place-addr">' + esc(p.addr) + '</div><div class="place-acts">' + p.acts.join('') + '</div></div></div>';
     }
     var half = Math.ceil(list.length / 2);
     var nopin = vis.filter(function (g) { var v = venueOf(g); return !v || !v.pin; });
@@ -92,7 +94,7 @@
       '<div class="fit places-fit"><div class="fit-inner"><div class="places"><div class="places-col">' + list.slice(0, half).map(place).join('') + '</div>' +
       '<div class="places-col">' + list.slice(half).map(place).join('') + nopinHtml + '</div></div></div></div>' +
       '</div>' +
-      foot('はじめて行くときの相談', '出典：' + DATA.center.name + sourceLine() + '。道路と線路は国土地理院のベクトルタイルから作成、印の位置は住所から割り出したもの。距離は病院からの直線距離で、歩く道のりはこれより長くなります。' + (DATA.notes && DATA.notes.first_visit ? DATA.notes.first_visit : ''), 1) +
+      foot('はじめて行くときの相談', '出典：' + DATA.center.name + sourceLine() + '。道路と線路は国土地理院のベクトルタイルから作成、印の位置は住所から割り出したもの。「歩いて約○分」は病院からの直線距離を1分60mで割ったもので、実際の道のりはこれより長くなります。' + (DATA.notes && DATA.notes.first_visit ? DATA.notes.first_visit : ''), 1) +
       '</section>';
   }
 
@@ -146,20 +148,51 @@
         return '<div class="sday"><div class="sday-d"><b>' + x.d + '</b><span>' + S.DOW[x.dow] + '</span>' + (x.d === today ? '<em>今日</em>' : '') + '</div><div class="sday-ev">' +
           x.ev.map(function (g) {
             var v = venueOf(g);
-            return '<div class="sev"><b>' + esc(S.timeText(g)) + '</b> <strong>' + esc(g.name) + '</strong> ' + (v && v.pin ? pinHtml(v.pin, 22) + ' ' : '') + feeHtml(g) + '</div>';
+            return '<div class="sev"><div class="sev-t"><b>' + esc(S.timeText(g)) + '</b>' + (v && v.pin ? pinHtml(v.pin, 22) : '') + feeHtml(g) + '</div><strong>' + esc(g.name) + '</strong></div>';
           }).join('') + '</div></div>';
       }).join('') + '</div>';
     }).join('');
 
-    return '<section class="sheet" data-sheet="2">' +
+    if (Q.get('month') === 'cal') { week = weekBand(vis, y, m); special = calendar(days, y, m, today); }
+    return '<section class="sheet" data-sheet="2"' + (Q.get('month') === 'cal' ? ' data-cal' : '') + '>' +
       head(2, '庚午北・庚午中・庚午南　' + y + '年', (m + 1) + '月の集まり', 'legend', date) +
       '<div class="fit"><div class="fit-inner">' +
       '<div class="sec"><h2 class="sec-h">毎週ある集まり<small>曜日ごとに、朝の早い順</small></h2><div class="week">' + week + '</div></div>' +
       '<div class="sec" style="margin-top:16px"><h2 class="sec-h">この日だけの集まり<small>月に1〜3回。日付の早い順</small></h2>' +
-      (days.length ? '<div class="special">' + special + '</div>' : '<div class="empty">この月はありません。</div>') + '</div>' +
+      (days.length ? '<div class="' + (Q.get('month') === 'cal' ? 'cal' : 'special') + '">' + special + '</div>' : '<div class="empty">この月はありません。</div>') + '</div>' +
       '</div></div>' +
       foot('年末年始・祝日のお休みはこちらへ', '日付は「第1火曜」などの決まりを' + y + '年' + (m + 1) + '月に当てはめたもの。祝日や年末年始の休みは元の資料に書かれていません。番号のない集まりは場所の記載なし。年に数回の集まりは省いています。※は元の表で場所の欄が空いていて、前の行と同じ会場と読んだもの（要確認）。出典：' + DATA.center.name + sourceLine() + '。', 2) +
       '</section>';
+  }
+
+  // 毎週の集まりを、曜日ごとに1行で並べる（カレンダー案）
+  function weekBand(vis, y, m) {
+    return [1, 2, 3, 4, 5, 6, 0].map(function (dow) {
+      var probe = new Date(y, m, S.datesOfDow(y, m, dow)[0]);
+      var items = vis.filter(function (g) { return S.hitsByKind(g, probe, 'weekly'); }).sort(S.byStart);
+      return '<div class="wrow' + (dow === 0 ? ' sun' : dow === 6 ? ' sat' : '') + '"><b class="wrow-d">' + S.DOW[dow] + '</b><div class="wrow-items">' +
+        items.map(function (g) {
+          var v = venueOf(g);
+          return '<span class="wi"><b>' + esc(S.timeText(g).replace(/〜.*/, '〜')) + '</b>' + (v && v.pin ? pinHtml(v.pin, 22) : '') + '<span>' + esc(g.name) + '</span>' + (S.isFree(g) ? '<span class="free">無料</span>' : '') + '</span>';
+        }).join('') + '</div></div>';
+    }).join('');
+  }
+  // この日だけの集まりを月のカレンダーに入れる（カレンダー案）
+  function calendar(days, y, m, today) {
+    var byDay = {}; days.forEach(function (x) { byDay[x.d] = x.ev; });
+    var first = new Date(y, m, 1).getDay(), lead = (first + 6) % 7, n = S.daysInMonth(y, m);
+    var cells = ['月', '火', '水', '木', '金', '土', '日'].map(function (w, i) { return '<div class="cal-h' + (i === 5 ? ' sat' : i === 6 ? ' sun' : '') + '">' + w + '</div>'; });
+    for (var i = 0; i < lead; i++) cells.push('<div class="cal-c off"></div>');
+    for (var d = 1; d <= n; d++) {
+      var dow = new Date(y, m, d).getDay();
+      cells.push('<div class="cal-c' + (d === today ? ' today' : '') + (dow === 0 ? ' sun' : dow === 6 ? ' sat' : '') + '"><div class="cal-d">' + d + (d === today ? '<em>今日</em>' : '') + '</div>' +
+        (byDay[d] || []).map(function (g) {
+          var v = venueOf(g);
+          return '<div class="cev"><b>' + esc(S.timeText(g).replace(/〜.*/, '〜')) + '</b>' + (v && v.pin ? pinHtml(v.pin, 20) : '') + '<span>' + esc(g.name) + '</span>' + (S.isFree(g) ? '<span class="free">無料</span>' : '') + '</div>';
+        }).join('') + '</div>');
+    }
+    while ((cells.length - 7) % 7) cells.push('<div class="cal-c off"></div>');
+    return cells.join('');
   }
 
   // ---------- 3枚目 今日と明日 ----------
@@ -180,7 +213,7 @@
       return '<div class="card"><div class="card-top"><span class="ampm">' + am + '</span><span class="card-time">' + esc(S.timeText(g)) + '</span>' + feeHtml(g) + '</div>' +
         '<div class="card-name">' + esc(g.name) + '</div>' +
         '<div class="card-place">' + (v && v.pin ? pinHtml(v.pin, 32) : '') + '<div><div class="p">' + esc(placeName(g)) + '</div>' +
-        (v ? '<div class="a">' + esc(v.addr) + (v.dist_m ? '　病院から約' + v.dist_m + 'm' : '') + '</div>' : '') + '</div></div>' +
+        (v ? '<div class="a">' + esc(v.addr) + (v.dist_m ? '　病院から歩いて約' + walkMin(v.dist_m) + '分' : '') + '</div>' : '') + '</div></div>' +
         (g.desc ? '<div class="card-desc">' + esc(g.desc) + '</div>' : '') +
         '<div class="card-rule">' + esc(S.rulesLabel(g)) + '</div>' +
         '<div class="memo"><b>職員のひとこと（手書きでどうぞ）</b><i></i><i></i></div></div>';
@@ -190,7 +223,7 @@
       var v = venueOf(g);
       return '<div class="next"><div class="next-t"><b>' + esc(S.timeText(g)) + '</b>' + feeHtml(g) + '</div>' +
         '<div class="next-n">' + esc(g.name) + '</div>' +
-        '<div class="next-p">' + (v && v.pin ? pinHtml(v.pin, 26) : '') + '<span>' + esc(placeName(g)) + (v && v.dist_m ? '　約' + v.dist_m + 'm' : '') + '</span></div>' +
+        '<div class="next-p">' + (v && v.pin ? pinHtml(v.pin, 26) : '') + '<span>' + esc(placeName(g)) + (v && v.dist_m ? '　歩いて約' + walkMin(v.dist_m) + '分' : '') + '</span></div>' +
         '<div class="next-r">' + esc(S.rulesLabel(g)) + '</div></div>';
     }).join('');
 
