@@ -1,0 +1,32 @@
+{
+  "user_agent": "araki-print-collector/1.0 (+https://github.com/; contact via repository issues)",
+  "min_interval_sec": 5,
+  "timeout_sec": 30,
+  "gatherings_file": "public/data/gatherings.json",
+  "seed_gatherings_file": "collector/seed_gatherings.json",
+  "match_overrides_file": "collector/match_overrides.json",
+  "out_dir": "data/collector",
+  "pages": [
+    {
+      "id": "kougo-top",
+      "url": "https://dohen.or.jp/kougo/",
+      "note": "センタートップ。地域情報マップとお知らせのPDF"
+    },
+    {
+      "id": "kougo-news",
+      "url": "https://dohen.or.jp/news/kougo",
+      "note": "過去のお知らせ（広報紙のバックナンバー）"
+    },
+    {
+      "id": "city-ninchisho-cafe",
+      "url": "https://www.city.hiroshima.lg.jp/living/fukushi-kaigo/1014902/1021245/1006041/1025808/1012794.html",
+      "note": "広島市 認知症カフェ設置状況（四半期ごと）",
+      "pdf_filter": "nincafe"
+    }
+  ],
+  "kinds": [
+    {"kind": "map", "label_pattern": "おでかけマップ"},
+    {"kind": "newsletter", "label_pattern": "庚草タイムス"},
+    {"kind": "cafe-list", "label_pattern": "認知症カフェ|nincafe"}
+  ]
+}

@@ -1,0 +1,957 @@
+{
+ "_note": "仮の一覧です。印刷システムの data/gatherings.json ができたらそちらが使われます。",
+ "venues": [
+  {
+   "id": "v01",
+   "name": "デイサービスセンターおかえり",
+   "addr": "庚午北1-25-23"
+  },
+  {
+   "id": "v02",
+   "name": "庚午みどりの家",
+   "addr": "庚午北2-5-5"
+  },
+  {
+   "id": "v03",
+   "name": "庚午第一公園",
+   "addr": "庚午北2-14"
+  },
+  {
+   "id": "v04",
+   "name": "庚午北集会所",
+   "addr": "庚午北2-14-1"
+  },
+  {
+   "id": "v05",
+   "name": "マリモコネクトひろば",
+   "addr": "庚午北2-17-16"
+  },
+  {
+   "id": "v06",
+   "name": "cafebar&gallery かのえ",
+   "addr": "庚午北3-5-11"
+  },
+  {
+   "id": "v07",
+   "name": "庚午中央会館",
+   "addr": "庚午北4-9-17"
+  },
+  {
+   "id": "v08",
+   "name": "庚午のおうち",
+   "addr": "庚午中1-9-11"
+  },
+  {
+   "id": "v09",
+   "name": "広島銀行 庚午支店3階",
+   "addr": "庚午中1-7-22"
+  },
+  {
+   "id": "v10",
+   "name": "ボランティアハウスまりんち",
+   "addr": "庚午中2-19-32"
+  },
+  {
+   "id": "v11",
+   "name": "庚午中3丁目集会所",
+   "addr": "庚午中3-3-15"
+  },
+  {
+   "id": "v12",
+   "name": "庚午第三公園",
+   "addr": "庚午中2-14-10"
+  },
+  {
+   "id": "v13",
+   "name": "庚午老人集会所",
+   "addr": "庚午中2-14-10"
+  },
+  {
+   "id": "v14",
+   "name": "庚午集会所",
+   "addr": "庚午中4-19-27"
+  },
+  {
+   "id": "v15",
+   "name": "パークシティ庚午中集会所",
+   "addr": "庚午中4-21-26"
+  },
+  {
+   "id": "v16",
+   "name": "草津診療所",
+   "addr": "草津東1-11-43"
+  },
+  {
+   "id": "v17",
+   "name": "草津小学校グランド",
+   "addr": "草津東2-12-1"
+  },
+  {
+   "id": "v18",
+   "name": "草津公民館",
+   "addr": "草津東2-20-7"
+  },
+  {
+   "id": "v19",
+   "name": "草津東集会所",
+   "addr": "草津東2-20-7"
+  },
+  {
+   "id": "v20",
+   "name": "浄教寺",
+   "addr": "草津本町1-22"
+  },
+  {
+   "id": "v21",
+   "name": "草津本町集会所",
+   "addr": "草津本町25-3"
+  },
+  {
+   "id": "v22",
+   "name": "楽々屋 草津店",
+   "addr": "草津南2-6-10"
+  },
+  {
+   "id": "v23",
+   "name": "サンパレス草津集会室",
+   "addr": "草津南2-3-12"
+  },
+  {
+   "id": "v24",
+   "name": "パークシティ草津南",
+   "addr": "草津南3-4-9"
+  },
+  {
+   "id": "v25",
+   "name": "西部埋立第8公園",
+   "addr": "草津南1-16"
+  },
+  {
+   "id": "v26",
+   "name": "キャロルハウス",
+   "addr": "草津南1-5-17"
+  },
+  {
+   "id": "v27",
+   "name": "草津老人いこいの家",
+   "addr": "草津南1-16-8"
+  },
+  {
+   "id": "v28",
+   "name": "草津浜町集会所",
+   "addr": "草津浜町16-7"
+  },
+  {
+   "id": "v29",
+   "name": "草津新町1丁目集会所",
+   "addr": "草津新町1-7-11"
+  },
+  {
+   "id": "v30",
+   "name": "庚午南集会所",
+   "addr": "庚午南2-28-11"
+  },
+  {
+   "id": "v31",
+   "name": "庚午南住宅集会室",
+   "addr": "庚午南1-26-26"
+  },
+  {
+   "id": "v32",
+   "name": "西区スポーツセンター",
+   "addr": "庚午南2-41-1"
+  }
+ ],
+ "gatherings": [
+  {
+   "id": "kougo-01",
+   "name": "笑顔あふれるおかえり",
+   "venue_id": "v01",
+   "n": 1,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-02",
+   "name": "(仮称)みどりの家",
+   "venue_id": "v02",
+   "n": 2,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-03",
+   "name": "グランドゴルフ",
+   "venue_id": "v03",
+   "n": 3,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-04",
+   "name": "ひまわりラジオ体操",
+   "venue_id": null,
+   "n": 4,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-05",
+   "name": "室内軽スポーツクラブ",
+   "venue_id": "v04",
+   "n": 5,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-06",
+   "name": "民謡クラブ",
+   "venue_id": null,
+   "n": 6,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-07",
+   "name": "リハビリ体操クラブ",
+   "venue_id": null,
+   "n": 7,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-08",
+   "name": "カラオケクラブ",
+   "venue_id": null,
+   "n": 8,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-09",
+   "name": "楽話会",
+   "venue_id": null,
+   "n": 9,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-10",
+   "name": "童謡クラブ",
+   "venue_id": null,
+   "n": 10,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-11",
+   "name": "パソコンクラブ",
+   "venue_id": null,
+   "n": 11,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-12",
+   "name": "卓球クラブ",
+   "venue_id": null,
+   "n": 12,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-13",
+   "name": "ふれあい茶話会",
+   "venue_id": null,
+   "n": 13,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-14",
+   "name": "木曜健康クラブ",
+   "venue_id": null,
+   "n": 14,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-15",
+   "name": "にこにこ庚午会",
+   "venue_id": null,
+   "n": 15,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-16",
+   "name": "歩幸会",
+   "venue_id": null,
+   "n": 16,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-17",
+   "name": "GOGO!ストレッチ",
+   "venue_id": "v05",
+   "n": 17,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-18",
+   "name": "つながりカフェ",
+   "venue_id": null,
+   "n": 18,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-19",
+   "name": "かのえの会",
+   "venue_id": "v06",
+   "n": 19,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-20",
+   "name": "縁側サロンひだまり",
+   "venue_id": null,
+   "n": 20,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-21",
+   "name": "謡曲クラブ",
+   "venue_id": null,
+   "n": 21,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-22",
+   "name": "シニア学習室",
+   "venue_id": null,
+   "n": 22,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-23",
+   "name": "かのえ こども食堂",
+   "venue_id": null,
+   "n": 23,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-24",
+   "name": "らくらくストレッチ",
+   "venue_id": "v07",
+   "n": 24,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-25",
+   "name": "縁側サロン ひなたぼっこ",
+   "venue_id": "v07",
+   "n": 25,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-26",
+   "name": "こうご元気クラブ",
+   "venue_id": null,
+   "n": 26,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-27",
+   "name": "庚午カフェ",
+   "venue_id": "v08",
+   "n": 27,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-28",
+   "name": "住まいと暮らしの保健室",
+   "venue_id": null,
+   "n": 28,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-29",
+   "name": "健康麻雀の会",
+   "venue_id": null,
+   "n": 29,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-30",
+   "name": "オレンジャーひろば",
+   "venue_id": null,
+   "n": 30,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-31",
+   "name": "いきいき体操",
+   "venue_id": "v09",
+   "n": 31,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-32",
+   "name": "ひとときの集い",
+   "venue_id": "v10",
+   "n": 32,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-33",
+   "name": "小学唱歌を歌いましょうか",
+   "venue_id": "v11",
+   "n": 33,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-34",
+   "name": "のびのびストレッチ",
+   "venue_id": null,
+   "n": 34,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-35",
+   "name": "桜はつらつ体操",
+   "venue_id": null,
+   "n": 35,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-36",
+   "name": "ひまわり百歳体操",
+   "venue_id": null,
+   "n": 36,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-37",
+   "name": "庚午中グループ グラウンドゴルフ",
+   "venue_id": "v12",
+   "n": 37,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-38",
+   "name": "庚午中グループ カラオケ",
+   "venue_id": "v13",
+   "n": 38,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-39",
+   "name": "元気教室",
+   "venue_id": "v14",
+   "n": 39,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-40",
+   "name": "頭と体の元気教室",
+   "venue_id": null,
+   "n": 40,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-41",
+   "name": "仲よし会",
+   "venue_id": null,
+   "n": 41,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-42",
+   "name": "行庚会",
+   "venue_id": null,
+   "n": 42,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-43",
+   "name": "こうご子ども食堂 みんな",
+   "venue_id": null,
+   "n": 43,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kougo-44",
+   "name": "互近助サロン",
+   "venue_id": "v15",
+   "n": 44,
+   "source": {
+    "pdf": "kougo",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-01",
+   "name": "かもめ体操",
+   "venue_id": "v16",
+   "n": 1,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-02",
+   "name": "草津グランドゴルフ同好会",
+   "venue_id": "v17",
+   "n": 2,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-03",
+   "name": "おれんじカフェ ひまわり",
+   "venue_id": "v18",
+   "n": 3,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-04",
+   "name": "さわやか体操",
+   "venue_id": "v19",
+   "n": 4,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-05",
+   "name": "さわやかクラブ",
+   "venue_id": null,
+   "n": 5,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-06",
+   "name": "ラジオ体操",
+   "venue_id": "v20",
+   "n": 6,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-07",
+   "name": "サロン「クラブ本町」",
+   "venue_id": "v21",
+   "n": 7,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-08",
+   "name": "本町健康体操",
+   "venue_id": "v21",
+   "n": 8,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-09",
+   "name": "本町折り紙教室",
+   "venue_id": null,
+   "n": 9,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-10",
+   "name": "笑いヨガ",
+   "venue_id": "v22",
+   "n": 10,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-11",
+   "name": "ノルディックウォーキング",
+   "venue_id": null,
+   "n": 11,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-12",
+   "name": "イントレ(失禁体操)",
+   "venue_id": null,
+   "n": 12,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-13",
+   "name": "トールペイント教室",
+   "venue_id": null,
+   "n": 13,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-14",
+   "name": "楽ちゃん百歳体操",
+   "venue_id": null,
+   "n": 14,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-15",
+   "name": "楽カフェ",
+   "venue_id": null,
+   "n": 15,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-16",
+   "name": "スマイル373",
+   "venue_id": "v23",
+   "n": 16,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-17",
+   "name": "シティ体操",
+   "venue_id": "v24",
+   "n": 17,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-18",
+   "name": "ラジオ体操",
+   "venue_id": "v25",
+   "n": 18,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-19",
+   "name": "こども食堂",
+   "venue_id": "v26",
+   "n": 19,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-20",
+   "name": "わくわくサロン",
+   "venue_id": null,
+   "n": 20,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-21",
+   "name": "いこいの家百歳体操",
+   "venue_id": "v27",
+   "n": 21,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-22",
+   "name": "草々げんき会",
+   "venue_id": null,
+   "n": 22,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-23",
+   "name": "バラ色クラブ",
+   "venue_id": null,
+   "n": 23,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-24",
+   "name": "将棋",
+   "venue_id": null,
+   "n": 24,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-25",
+   "name": "浜町100歳会",
+   "venue_id": "v28",
+   "n": 25,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-26",
+   "name": "若葉会カラオケクラブ",
+   "venue_id": null,
+   "n": 26,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-27",
+   "name": "草津新町1丁目ノーサイドウォーキングクラブ",
+   "venue_id": null,
+   "n": 27,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-28",
+   "name": "草津新町1丁目体操クラブ",
+   "venue_id": "v29",
+   "n": 28,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-29",
+   "name": "けんこう麻雀サロン373",
+   "venue_id": null,
+   "n": 29,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-30",
+   "name": "みんなで健康づくり",
+   "venue_id": "v30",
+   "n": 30,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-31",
+   "name": "かのえフレンド",
+   "venue_id": "v30",
+   "n": 31,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-32",
+   "name": "庚午南サロンはなみずき",
+   "venue_id": null,
+   "n": 32,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-33",
+   "name": "庚午南あすなろクラブ(健康体操)",
+   "venue_id": null,
+   "n": 33,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-34",
+   "name": "いきいきサロンそよ風",
+   "venue_id": "v31",
+   "n": 34,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  },
+  {
+   "id": "kusatsu-35",
+   "name": "広島西グランドゴルフ",
+   "venue_id": "v32",
+   "n": 35,
+   "source": {
+    "pdf": "kusatsu",
+    "fetched": "2026-07-02"
+   }
+  }
+ ]
+}

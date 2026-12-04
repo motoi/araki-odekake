@@ -36,6 +36,9 @@ GitHub Pages（public/ をそのまま公開）── データは public/data/g
 | `worker/` | 保存の中継役。保存をコミットに、修正のお願いを Issue に変える |
 | `lib/validate.js` | 保存してよい形かの確認（中継役で使う） |
 | `.github/workflows/pages.yml` | `public/` が変わったら GitHub Pages に公開 |
+| `collector/` | 包括センターのサイトを見に行き、PDF の更新と「補足候補」を見つける（詳しくは `collector/README.md`） |
+| `data/collector/` | 収集の記録（`manifest.json`）、補足候補（`candidates.json`）、おでかけマップの文字（`text-map/`）。PDF 本体は入れない |
+| `.github/workflows/collect.yml` | 情報収集。「今すぐ確認」（中継役の `/api/check-center`）と毎週月曜 6:15 に動き、変化があれば Issue で知らせる |
 | `scripts/build_seed.py` | 最初のデータを作った下ごしらえ（もう使わない） |
 
 開催の決まりは `{"type":"weekly","dows":[1,3]}`（毎週 月・水）か `{"type":"nth","dow":2,"nth":[1,3]}`（第1・3 火曜）。曜日は 0=日〜6=土。
