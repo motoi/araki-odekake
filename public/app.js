@@ -218,7 +218,7 @@
         (v ? '<div class="a">' + esc(v.addr) + (v.dist_m ? '　病院から歩いて約' + walkMin(v.dist_m) + '分' : '') + '</div>' : '') + '</div></div>' +
         (g.desc ? '<div class="card-desc">' + esc(g.desc) + '</div>' : '') +
         '<div class="card-rule">' + esc(S.rulesLabel(g)) + '</div>' +
-        '<div class="memo"><b>職員のひとこと（手書きでどうぞ）</b><i></i><i></i></div></div>';
+        '<div class="memo"><b>みんなからのひとこと</b></div></div>';
     }).join('');
 
     var next = tmrList.map(function (g) {
