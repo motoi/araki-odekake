@@ -153,13 +153,15 @@
       }).join('') + '</div>';
     }).join('');
 
-    if (Q.get('month') === 'cal') { week = weekBand(vis, y, m); special = calendar(days, y, m, today); }
-    return '<section class="sheet" data-sheet="2"' + (Q.get('month') === 'cal' ? ' data-cal' : '') + '>' +
+    // 2枚目はカレンダーの形（?month=list で前の曜日別リストに戻せる）
+    var CAL = Q.get('month') !== 'list';
+    if (CAL) { week = weekBand(vis, y, m); special = calendar(days, y, m, today); }
+    return '<section class="sheet" data-sheet="2"' + (CAL ? ' data-cal' : '') + '>' +
       head(2, '庚午北・庚午中・庚午南　' + y + '年', (m + 1) + '月の集まり', 'legend', date) +
       '<div class="fit"><div class="fit-inner">' +
       '<div class="sec"><h2 class="sec-h">毎週ある集まり<small>曜日ごとに、朝の早い順</small></h2><div class="week">' + week + '</div></div>' +
       '<div class="sec" style="margin-top:16px"><h2 class="sec-h">この日だけの集まり<small>月に1〜3回。日付の早い順</small></h2>' +
-      (days.length ? '<div class="' + (Q.get('month') === 'cal' ? 'cal' : 'special') + '">' + special + '</div>' : '<div class="empty">この月はありません。</div>') + '</div>' +
+      (days.length ? '<div class="' + (CAL ? 'cal' : 'special') + '">' + special + '</div>' : '<div class="empty">この月はありません。</div>') + '</div>' +
       '</div></div>' +
       foot('年末年始・祝日のお休みはこちらへ', '日付は「第1火曜」などの決まりを' + y + '年' + (m + 1) + '月に当てはめたもの。祝日や年末年始の休みは元の資料に書かれていません。番号のない集まりは場所の記載なし。年に数回の集まりは省いています。※は元の表で場所の欄が空いていて、前の行と同じ会場と読んだもの（要確認）。出典：' + DATA.center.name + sourceLine() + '。', 2) +
       '</section>';
