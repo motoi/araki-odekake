@@ -169,14 +169,15 @@
 
   // 毎週の集まりを、曜日ごとに1行で並べる（カレンダー案）
   function weekBand(vis, y, m) {
+    // 下のカレンダーと同じ7列（月〜日）にそろえ、曜日ごとに上から朝の早い順に並べる
     return [1, 2, 3, 4, 5, 6, 0].map(function (dow) {
       var probe = new Date(y, m, S.datesOfDow(y, m, dow)[0]);
       var items = vis.filter(function (g) { return S.hitsByKind(g, probe, 'weekly'); }).sort(S.byStart);
-      return '<div class="wrow' + (dow === 0 ? ' sun' : dow === 6 ? ' sat' : '') + '"><b class="wrow-d">' + S.DOW[dow] + '</b><div class="wrow-items">' +
+      return '<div class="wcol' + (dow === 0 ? ' sun' : dow === 6 ? ' sat' : '') + '"><div class="wcol-h">毎週 ' + S.DOW[dow] + '曜</div>' +
         items.map(function (g) {
           var v = venueOf(g);
-          return '<span class="wi"><b>' + esc(S.timeText(g).replace(/〜.*/, '〜')) + '</b>' + (v && v.pin ? pinHtml(v.pin, 22) : '') + '<span>' + esc(g.name) + '</span>' + (S.isFree(g) ? '<span class="free">無料</span>' : '') + '</span>';
-        }).join('') + '</div></div>';
+          return '<div class="wc"><div class="wc-t"><b>' + esc(S.timeText(g).replace(/〜.*/, '〜')) + '</b>' + (v && v.pin ? pinHtml(v.pin, 20) : '') + (S.isFree(g) ? '<span class="free">無料</span>' : '') + '</div><div class="wc-n">' + esc(g.name) + '</div></div>';
+        }).join('') + '</div>';
     }).join('');
   }
   // この日だけの集まりを月のカレンダーに入れる（カレンダー案）
