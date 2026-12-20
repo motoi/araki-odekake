@@ -220,7 +220,7 @@
     var cards = todayList.map(function (g) {
       var v = venueOf(g);
       return '<div class="card"><div class="card-top"><span class="card-time">' + esc(S.timeText(g)) + '</span>' + feeHtml(g) + '</div>' +
-        '<div class="card-name">' + esc(g.name) + '</div>' +
+        '<div class="card-name' + (g.name.length > 8 ? ' long' : '') + '">' + esc(g.name) + '</div>' +
         '<div class="card-place">' + (v && v.pin ? pinHtml(v.pin, 32) : '') + '<div><div class="p">' + esc(placeName(g)) + '</div>' +
         (v && v.dist_m ? '<div class="a">病院から歩いて約' + walkMin(v.dist_m) + '分</div>' : '') + '</div></div>' +
         (g.desc ? '<div class="card-desc">' + esc(g.desc) + '</div>' : '') + '</div>';
