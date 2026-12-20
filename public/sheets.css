@@ -253,7 +253,7 @@
 
 /* ---- 飾りを減らす：罫線・枠をやめ、余白と文字の大きさで区切る（2026-12-20） ---- */
 .s-head { border-bottom: 0; padding-bottom: 6px; }
-.s-no { background: none; color: var(--green); width: auto; height: auto; font-size: 64px; line-height: 1; }
+/* 番号は緑の角丸の中に（2026-12-20 もといさん） */
 .place { border-bottom: 0; padding-bottom: 4px; }
 .places-col { gap: 18px; }
 .nopin { border: 0; padding: 0; }
