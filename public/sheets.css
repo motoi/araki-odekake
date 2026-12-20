@@ -317,3 +317,4 @@
 .sheet[data-sheet="3"] .next-t .fee { white-space: normal; }
 .cards.size-xl .card-name.long { font-size: 38px; } .cards.size-l .card-name.long { font-size: 31px; } .cards.size-m .card-name.long { font-size: 25px; }
 .s-foot .s-stamp { align-self: flex-end; flex-shrink: 0; }
+.next-day .td-h small { font-size: 27px; font-weight: 900; color: var(--green); margin-top: 2px; }
