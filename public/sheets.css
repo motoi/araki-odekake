@@ -323,3 +323,10 @@
 .td-h-big .lab { font-size: 46px; color: var(--green); }
 .td-h-big .dt { font-size: 34px; color: var(--ink); }
 .next-day .td-h small { color: var(--ink) !important; font-size: 26px !important; }
+/* 相談先：センター名と電話番号を大きく（電話番号をいちばん大きく） */
+.s-tel { padding: 10px 24px; gap: 18px; }
+.s-tel svg { width: 40px; height: 40px; }
+.s-tel > div { display: grid; grid-template-columns: auto auto; column-gap: 14px; align-items: baseline; line-height: 1.15; }
+.s-tel .lab { grid-column: 1 / -1; font-size: 15px; font-weight: 900; }
+.s-tel .org { font-size: 22px; font-weight: 900; }
+.s-tel .num { font-size: 40px; font-weight: 900; letter-spacing: 0.03em; grid-column: 1 / -1; }

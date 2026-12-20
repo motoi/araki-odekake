@@ -48,11 +48,14 @@
 
   var TEL_ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>';
 
-  function foot(label, src, page) {
-    return '<div class="s-foot"><div class="s-tel">' + TEL_ICON + '<div><span class="lab">' + esc(label) + '　' + esc(DATA.center.name.replace('広島市', '')) + '</span>' +
+  function foot(label, src) {
+    // 相談先：どこが責任を持っているか（センター名）と電話番号を大きく
+    return '<div class="s-foot"><div class="s-tel">' + TEL_ICON + '<div><span class="lab">相談先</span>' +
+      '<span class="org">' + esc(DATA.center.name) + '</span>' +
       '<span class="num">' + esc(DATA.center.tel) + '</span></div></div>' +
       '<p class="s-src">' + esc(src) + '</p><div class="s-stamp">' + stamp + '</div></div>';
   }
+
 
   // ---------- 1枚目 地図と場所 ----------
   function sheetMap(date) {
