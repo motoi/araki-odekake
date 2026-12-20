@@ -343,3 +343,4 @@
 .next-day { width: 330px; }
 .next-day .td-h { flex-direction: row !important; align-items: baseline; gap: 10px !important; white-space: nowrap; }
 .next-day .td-h small { font-size: 24px !important; margin-top: 0; }
+.s-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; } .s-right .s-stamp { align-self: flex-end; }
