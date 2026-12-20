@@ -13,7 +13,7 @@
   function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function parseYmd(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
   function jpDate(d) { return (d.getMonth() + 1) + '月' + d.getDate() + '日（' + S.DOW[d.getDay()] + '）'; }
-  function longDate(d) { return (d.getMonth() + 1) + '月' + d.getDate() + '日　' + S.DOW[d.getDay()] + '曜日'; }
+  function longDate(d) { return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + S.DOW[d.getDay()] + '曜日'; }
   function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
 
   function venueOf(g) { return DATA.venues.find(function (v) { return v.id === g.venue_id; }) || null; }
