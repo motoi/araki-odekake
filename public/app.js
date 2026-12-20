@@ -48,7 +48,7 @@
   function foot(label, src, page) {
     return '<div class="s-foot"><div class="s-tel">' + TEL_ICON + '<div><span class="lab">' + esc(label) + '　' + esc(DATA.center.name.replace('広島市', '')) + '</span>' +
       '<span class="num">' + esc(DATA.center.tel) + '</span></div></div>' +
-      '<p class="s-src">' + esc(src) + '</p><div class="s-page">' + page + ' / 3</div></div>';
+      '<p class="s-src">' + esc(src) + '</p></div>';
   }
 
   // ---------- 1枚目 地図と場所 ----------
