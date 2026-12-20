@@ -13,6 +13,7 @@
   function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function parseYmd(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
   function jpDate(d) { return (d.getMonth() + 1) + '月' + d.getDate() + '日（' + S.DOW[d.getDay()] + '）'; }
+  function longDate(d) { return (d.getMonth() + 1) + '月' + d.getDate() + '日　' + S.DOW[d.getDay()] + '曜日'; }
   function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
 
   function venueOf(g) { return DATA.venues.find(function (v) { return v.id === g.venue_id; }) || null; }
@@ -230,7 +231,7 @@
 
     function dayList(label, d) {
       var list = on(d);
-      return '<div class="next-day"><h2 class="td-h">' + label + '<small>' + esc(jpDate(d)) + '</small></h2><div class="fit"><div class="fit-inner"><div class="next-list' + (list.length > 5 ? ' compact' : '') + '">' +
+      return '<div class="next-day"><h2 class="td-h">' + label + '<small>' + esc(longDate(d)) + '</small></h2><div class="fit"><div class="fit-inner"><div class="next-list' + (list.length > 5 ? ' compact' : '') + '">' +
         (list.map(function (g) {
           var v = venueOf(g);
           return '<div class="next"><div class="next-t"><b>' + esc(S.timeText(g)) + '</b>' + feeHtml(g) + '</div>' +
@@ -242,7 +243,7 @@
     return '<section class="sheet" data-sheet="3">' +
       head(3, jpDate(date) + 'から3日間', 'このあと、寄ってみませんか', 'legend', date) +
       '<div class="td-body">' +
-      '<div class="td-today"><h2 class="td-h td-h-big">今日　' + esc(jpDate(date)) + '</h2>' +
+      '<div class="td-today"><h2 class="td-h td-h-big"><span class="lab">今日</span><span class="dt">' + esc(longDate(date)) + '</span></h2>' +
       (n ? '<div class="fit"><div class="fit-inner" style="height:100%"><div class="cards size-' + size + '" style="grid-template-columns:repeat(' + colsN + ',minmax(0,1fr));grid-template-rows:repeat(' + rows + ',minmax(0,1fr))">' + cards + '</div></div></div>'
         : '<div class="empty big">今日は、おでかけマップに載っている集まりはありません。<br>明日とあさっての分をご覧ください。</div>') + '</div>' +
       dayList('明日', d1) + dayList('あさって', d2) +
