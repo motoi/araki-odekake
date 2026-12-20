@@ -344,3 +344,17 @@
 .next-day .td-h { flex-direction: row !important; align-items: baseline; gap: 10px !important; white-space: nowrap; }
 .next-day .td-h small { font-size: 24px !important; margin-top: 0; }
 .s-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; } .s-right .s-stamp { align-self: flex-end; }
+
+/* 参加の条件（要入会）と時間の補足。無料（黄色）と見分けがつくよう、白地に黒い枠 */
+.join { display: inline-block; border: 2px solid #1a1a1a; border-radius: 6px; padding: 0 6px; font-weight: 900; white-space: nowrap; background: #fff; line-height: 1.3; }
+.s-legend .join { font-size: 18px; padding: 1px 10px; }
+.wc-t .join, .cev .join { font-size: 12px; padding: 0 4px; border-width: 1.5px; }
+.act .join { font-size: 13px; padding: 0 4px; border-width: 1.5px; }
+.card-tn, .card-join { font-size: 19px; font-weight: 700; line-height: 1.4; margin-top: 4px; }
+.card-join, .next-join { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 900; }
+.card-join .join, .next-join .join { font-size: 0.85em; }
+.cards.size-xl .card-tn, .cards.size-xl .card-join { font-size: 26px; }
+.cards.size-l .card-tn, .cards.size-l .card-join { font-size: 22px; }
+.next-tn, .next-join { font-size: 19px; font-weight: 700; line-height: 1.4; }
+/* 凡例が長くなっても見出しを押し出さないよう、2行に折り返す */
+.s-legend { flex-wrap: wrap; justify-content: flex-end; max-width: 600px; row-gap: 6px; }

@@ -364,13 +364,15 @@
    "end": "11:30",
    "fee": "無料",
    "desc": "いきいき百歳体操",
-   "note": "1部 9:30〜10:30、2部 10:30〜11:30。",
+   "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": "1部 9:30〜10:30　2部 10:30〜11:30"
   },
   {
    "id": "kougo-02",
@@ -395,7 +397,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-03",
@@ -416,13 +420,15 @@
    "end": "",
    "fee": "無料",
    "desc": "グランドゴルフ",
-   "note": "夏は8:30から、冬は9:00から。",
+   "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "鈴の会（老人クラブ）に入会必要",
+   "time_note": "夏 8:30〜　冬 9:00〜"
   },
   {
    "id": "kougo-04",
@@ -448,7 +454,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-05",
@@ -468,13 +476,15 @@
    "end": "",
    "fee": "無料",
    "desc": "モルックなど軽スポーツ",
-   "note": "1時間程度。",
+   "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": "1時間程度"
   },
   {
    "id": "kougo-06",
@@ -501,7 +511,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "鈴の会（老人クラブ）に入会必要",
+   "time_note": ""
   },
   {
    "id": "kougo-08",
@@ -528,7 +540,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "鈴の会（老人クラブ）に入会必要",
+   "time_note": ""
   },
   {
    "id": "kougo-09",
@@ -546,7 +560,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "鈴の会（老人クラブ）に入会必要",
+   "time_note": ""
   },
   {
    "id": "kougo-10",
@@ -572,7 +588,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "鈴の会（老人クラブ）に入会必要",
+   "time_note": ""
   },
   {
    "id": "kougo-12",
@@ -605,7 +623,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "鈴の会（老人クラブ）に入会必要",
+   "time_note": ""
   },
   {
    "id": "kougo-13",
@@ -623,7 +643,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "鈴の会（老人クラブ）に入会必要",
+   "time_note": ""
   },
   {
    "id": "kougo-14",
@@ -648,7 +670,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "鈴の会（老人クラブ）に入会必要",
+   "time_note": ""
   },
   {
    "id": "kougo-15",
@@ -673,7 +697,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-16",
@@ -691,7 +717,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "鈴の会（老人クラブ）に入会必要",
+   "time_note": ""
   },
   {
    "id": "kougo-17",
@@ -716,7 +744,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-18",
@@ -742,7 +772,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-19",
@@ -767,7 +799,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-20",
@@ -794,7 +828,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-21",
@@ -821,7 +857,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-22",
@@ -847,7 +885,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-23",
@@ -873,7 +913,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-24",
@@ -898,7 +940,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-25",
@@ -917,13 +961,15 @@
    "end": "11:00",
    "fee": "月100円",
    "desc": "いきいき百歳体操　※第４月 軽スポーツ",
-   "note": "夏は9:30〜10:30。",
+   "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": "夏季 9:30〜10:30"
   },
   {
    "id": "kougo-26",
@@ -948,7 +994,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-27",
@@ -974,7 +1022,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-27b",
@@ -1000,7 +1050,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-28",
@@ -1025,7 +1077,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-29",
@@ -1053,7 +1107,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-30",
@@ -1079,7 +1135,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-31",
@@ -1104,7 +1162,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-45",
@@ -1129,7 +1189,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-32",
@@ -1154,7 +1216,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-33",
@@ -1180,7 +1244,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-34",
@@ -1205,7 +1271,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-35",
@@ -1230,7 +1298,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-36",
@@ -1255,7 +1325,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-37",
@@ -1283,7 +1355,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-38",
@@ -1310,7 +1384,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-39",
@@ -1335,7 +1411,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-40",
@@ -1360,7 +1438,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-41",
@@ -1385,7 +1465,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-42",
@@ -1410,7 +1492,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-43",
@@ -1436,7 +1520,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kougo-44",
@@ -1462,7 +1548,9 @@
    "source": {
     "pdf": "kougo",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-01",
@@ -1487,7 +1575,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-02",
@@ -1512,7 +1602,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-03",
@@ -1538,7 +1630,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-04",
@@ -1557,13 +1651,15 @@
    "end": "11:00",
    "fee": "偶数月100円",
    "desc": "いきいき百歳体操",
-   "note": "1部 9:00〜10:00、2部 10:00〜11:00。",
+   "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": "1部 9:00〜10:00　2部 10:00〜11:00"
   },
   {
    "id": "kusatsu-05",
@@ -1589,7 +1685,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-06",
@@ -1618,7 +1716,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-08",
@@ -1643,7 +1743,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-09",
@@ -1669,7 +1771,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-10",
@@ -1695,7 +1799,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-11",
@@ -1721,7 +1827,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-12",
@@ -1748,7 +1856,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-13",
@@ -1774,7 +1884,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-14",
@@ -1799,7 +1911,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-15",
@@ -1825,7 +1939,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-16",
@@ -1850,7 +1966,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-17",
@@ -1875,7 +1993,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-18",
@@ -1905,7 +2025,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-19",
@@ -1931,7 +2053,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-19b",
@@ -1957,7 +2081,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-20",
@@ -1983,7 +2109,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-21",
@@ -2008,7 +2136,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-22",
@@ -2033,7 +2163,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-23",
@@ -2058,7 +2190,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-24",
@@ -2083,7 +2217,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-25",
@@ -2108,7 +2244,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-26",
@@ -2135,7 +2273,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-27",
@@ -2160,7 +2300,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-28",
@@ -2185,7 +2327,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-29",
@@ -2210,7 +2354,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-30",
@@ -2237,7 +2383,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-30b",
@@ -2264,7 +2412,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-31",
@@ -2290,7 +2440,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-32",
@@ -2316,7 +2468,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-33",
@@ -2341,7 +2495,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-34",
@@ -2366,7 +2522,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-35",
@@ -2392,7 +2550,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   },
   {
    "id": "kusatsu-36",
@@ -2417,7 +2577,9 @@
    "source": {
     "pdf": "kusatsu",
     "edition": "2026-12-07"
-   }
+   },
+   "join": "",
+   "time_note": ""
   }
  ],
  "updated_at": "2026-12-04T12:15:25.149Z"

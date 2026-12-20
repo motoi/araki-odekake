@@ -24,6 +24,19 @@
     if (!v) return '場所は支援センターへ';
     return v.name + (g.venue_inferred ? '※' : '');
   }
+  // 参加の条件（例：鈴の会への入会が必要）。小さい欄では「要入会」の札だけ出し、凡例で説明する
+  function joinTag(g) { return g.join ? '<span class="join">要入会</span>' : ''; }
+  function joinLegend() {
+    var seen = [];
+    visible().forEach(function (g) { if (g.join && seen.indexOf(g.join) < 0) seen.push(g.join); });
+    return seen.length ? '<div><span class="join">要入会</span>' + esc(seen.join('、')) + '</div>' : '';
+  }
+  function extraHtml(g, cls) {
+    var x = '';
+    if (g.time_note) x += '<div class="' + cls + '-tn">' + esc(g.time_note) + '</div>';
+    if (g.join) x += '<div class="' + cls + '-join"><span class="join">要入会</span>' + esc(g.join) + '</div>';
+    return x;
+  }
   function walkMin(m) { return Math.max(1, Math.round(m / 60)); }
   // 車の目安：直線距離の1.3倍の道のりを、信号待ちこみで分速300m（時速18km）として
   function carMin(m) { return Math.max(1, Math.round(m * 1.3 / 300)); }
@@ -40,9 +53,9 @@
     stamp = date.getFullYear() + '年' + (date.getMonth() + 1) + '月' + date.getDate() + '日 印刷';
     var lg = '';
     if (legend === 'map') {
-      lg = '<div><span class="here"></span>この病院</div><div>' + pinHtml(3, 28) + '集まりの場所</div>';
+      lg = '<div><span class="here"></span>この病院</div><div>' + pinHtml(3, 28) + '集まりの場所</div>' + joinLegend();
     } else {
-      lg = '<div>' + pinHtml(3, 28) + '地図の番号</div><div><span class="free" style="font-size:18px;padding:2px 10px;border-radius:8px">無料</span>お金がかからない</div>';
+      lg = '<div>' + pinHtml(3, 28) + '地図の番号</div><div><span class="free" style="font-size:18px;padding:2px 10px;border-radius:8px">無料</span>お金がかからない</div>' + joinLegend();
     }
     return '<div class="s-head"><div class="s-no">' + no + '</div>' +
       '<div class="s-titles"><div class="s-kicker">' + esc(kicker) + '</div><h1 class="s-title">' + esc(title) + '</h1></div>' +
@@ -74,7 +87,7 @@
     list.forEach(function (p) {
       p.acts = vis.filter(function (g) { return p.ids.indexOf(g.venue_id) >= 0; }).map(function (g) {
         var lab = S.rulesLabel(g, true);
-        return '<span class="act"><b>' + esc(g.name) + '</b>' + (lab ? '<span class="when">' + esc(lab) + '</span>' : '') + '</span>';
+        return '<span class="act"><b>' + esc(g.name) + '</b>' + joinTag(g) + (lab ? '<span class="when">' + esc(lab) + '</span>' : '') + '</span>';
       });
     });
     list = list.filter(function (p) { return p.acts.length; });
@@ -172,7 +185,7 @@
       '<div class="sec" style="margin-top:16px"><h2 class="sec-h">この日だけの集まり<small>月に1〜3回。日付の早い順</small></h2>' +
       (days.length ? '<div class="' + (CAL ? 'cal' : 'special') + '">' + special + '</div>' : '<div class="empty">この月はありません。</div>') + '</div>' +
       '</div></div>' +
-      foot('祝日や年末年始に開くかどうかは', '日付は「第1火曜」などの決まりを' + y + '年' + (m + 1) + '月に当てはめたもの。祝日や年末年始の休みは元の資料に書かれていません。番号のない集まりは場所の記載なし。年に数回の集まりは省いています。※は元の表で場所の欄が空いていて、前の行と同じ会場と読んだもの（要確認）。出典：' + DATA.center.name + sourceLine() + '。', 2) +
+      foot('祝日や年末年始に開くかどうかは', '日付は「第1火曜」などの決まりを' + y + '年' + (m + 1) + '月に当てはめたもの。祝日や年末年始の休みは元の資料に書かれていません。番号のない集まりは場所の記載なし。年に数回の集まりは省いています。' + (vis.some(function (g) { return g.venue_inferred; }) ? '※は場所が元の表からはっきりしないもの（要確認）。' : '') + '出典：' + DATA.center.name + sourceLine() + '。', 2) +
       '</section>';
   }
 
@@ -185,7 +198,7 @@
       return '<div class="wcol' + (dow === 0 ? ' sun' : dow === 6 ? ' sat' : '') + '"><div class="wcol-h">毎週 ' + S.DOW[dow] + '曜</div>' +
         items.map(function (g) {
           var v = venueOf(g);
-          return '<div class="wc"><div class="wc-t"><b>' + esc(S.timeText(g).replace(/〜.*/, '〜')) + '</b>' + (v && v.pin ? pinHtml(v.pin, 20) : '') + (S.isFree(g) ? '<span class="free">無料</span>' : '') + '</div><div class="wc-n">' + esc(g.name) + '</div></div>';
+          return '<div class="wc"><div class="wc-t"><b>' + esc(S.timeText(g).replace(/〜.*/, '〜')) + '</b>' + (v && v.pin ? pinHtml(v.pin, 20) : '') + (S.isFree(g) ? '<span class="free">無料</span>' : '') + joinTag(g) + '</div><div class="wc-n">' + esc(g.name) + '</div></div>';
         }).join('') + '</div>';
     }).join('');
   }
@@ -200,7 +213,7 @@
       cells.push('<div class="cal-c' + (d === today ? ' today' : '') + (dow === 0 ? ' sun' : dow === 6 ? ' sat' : '') + '"><div class="cal-d">' + d + (d === today ? '<em>今日</em>' : '') + '</div>' +
         (byDay[d] || []).map(function (g) {
           var v = venueOf(g);
-          return '<div class="cev"><b>' + esc(S.timeText(g).replace(/〜.*/, '〜')) + '</b>' + (v && v.pin ? pinHtml(v.pin, 20) : '') + '<span>' + esc(g.name) + '</span>' + (S.isFree(g) ? '<span class="free">無料</span>' : '') + '</div>';
+          return '<div class="cev"><b>' + esc(S.timeText(g).replace(/〜.*/, '〜')) + '</b>' + (v && v.pin ? pinHtml(v.pin, 20) : '') + '<span>' + esc(g.name) + '</span>' + (S.isFree(g) ? '<span class="free">無料</span>' : '') + joinTag(g) + '</div>';
         }).join('') + '</div>');
     }
     // 月末の空いたマスを「みんなからのひとこと」の欄にする（2マス以上あるとき。なければ月初の空きマス）
@@ -229,7 +242,7 @@
     var cards = todayList.map(function (g) {
       var v = venueOf(g);
       return '<div class="card"><div class="card-top"><span class="card-time">' + esc(S.timeText(g)) + '</span>' + feeHtml(g) + '</div>' +
-        '<div class="card-name' + (g.name.length > 8 ? ' long' : '') + '">' + esc(g.name) + '</div>' +
+        '<div class="card-name' + (g.name.length > 8 ? ' long' : '') + '">' + esc(g.name) + '</div>' + extraHtml(g, 'card') +
         '<div class="card-place">' + (v && v.pin ? pinHtml(v.pin, 32) : '') + '<div><div class="p">' + esc(placeName(g)) + '</div>' +
         (v && v.dist_m ? '<div class="a"><span>歩いて約' + walkMin(v.dist_m) + '分</span><span>車で約' + carMin(v.dist_m) + '分</span></div>' : '') + '</div></div>' +
         (g.desc ? '<div class="card-desc">' + esc(g.desc) + '</div>' : '') + '</div>';
@@ -241,7 +254,7 @@
         (list.map(function (g) {
           var v = venueOf(g);
           return '<div class="next"><div class="next-t"><b>' + esc(S.timeText(g)) + '</b>' + feeHtml(g) + '</div>' +
-            '<div class="next-n">' + esc(g.name) + '</div>' +
+            '<div class="next-n">' + esc(g.name) + '</div>' + extraHtml(g, 'next') +
             '<div class="next-p">' + (v && v.pin ? pinHtml(v.pin, 26) : '') + '<span>' + esc(placeName(g)) + '</span></div></div>';
         }).join('') || '<div class="empty">この日はありません。</div>') + '</div></div></div></div>';
     }

@@ -94,6 +94,8 @@
       '<div class="row"><button type="button" data-act="addweekly">＋ 毎週</button><button type="button" data-act="addnth">＋ 第◯曜日</button><span class="muted">決まりがないと「不定期」になり、2枚目・3枚目には出ません。</span></div></fieldset>' +
       '<fieldset class="wide"><legend>休む月</legend><div class="checks" data-k="months_off">' + months + '</div></fieldset>' +
       '<label class="f wide">内容（3枚目のカードに出ます）<textarea data-k="desc">' + esc(g.desc) + '</textarea></label>' +
+      '<label class="f wide">時間の補足（例 夏 8:30〜　冬 9:00〜。3枚目に出ます）<input type="text" data-k="time_note" value="' + esc(g.time_note || '') + '"></label>' +
+      '<label class="f wide">参加の条件（例 鈴の会（老人クラブ）に入会必要。「要入会」の札が付きます）<input type="text" data-k="join" value="' + esc(g.join || '') + '"></label>' +
       '<label class="f wide">メモ（印刷には出ません）<textarea data-k="note">' + esc(g.note) + '</textarea></label>' +
       '<div class="row wide"><label class="checks"><input type="checkbox" data-k="show"' + (g.hidden ? '' : ' checked') + '>印刷に出す</label>' +
       '<button type="button" data-act="revert">この集まりの変更をやめる</button><button type="button" class="danger" data-act="delete">この集まりを消す</button></div>' +
@@ -140,6 +142,8 @@
     g.rules = readRules(f('rules'));
     g.months_off = checked(f('months_off'));
     g.desc = f('desc').value;
+    g.time_note = f('time_note').value.trim();
+    g.join = f('join').value.trim();
     g.note = f('note').value;
     g.hidden = !f('show').checked;
     det.querySelector('summary').innerHTML = summaryG(g);
@@ -339,7 +343,7 @@
     $('q').addEventListener('input', renderG);
     $('showHidden').addEventListener('change', renderG);
     $('addG').addEventListener('click', function () {
-      var g = { id: newId('new-', DATA.gatherings), name: '新しい集まり', venue_id: null, venue_inferred: false, rules: [{ type: 'weekly', dows: [] }], start: '', end: '', fee: '無料', desc: '', note: '', months_off: [], hidden: false, source: { pdf: 'manual' } };
+      var g = { id: newId('new-', DATA.gatherings), name: '新しい集まり', venue_id: null, venue_inferred: false, rules: [{ type: 'weekly', dows: [] }], start: '', end: '', fee: '無料', desc: '', time_note: '', join: '', note: '', months_off: [], hidden: false, source: { pdf: 'manual' } };
       DATA.gatherings.unshift(g); $('q').value = ''; renderG(); dirty();
       var det = $('gList').querySelector('details'); det.open = true; det.scrollIntoView({ block: 'start' });
     });
