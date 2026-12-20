@@ -53,9 +53,9 @@
 
   function foot(label, src) {
     // 相談先：どこが責任を持っているか（センター名）と電話番号を大きく
-    return '<div class="s-foot"><div class="s-tel">' + TEL_ICON + '<div><span class="lab">相談先</span>' +
+    return '<div class="s-foot"><div class="s-tel"><div class="ic">' + TEL_ICON + '<span class="lab">相談先</span></div>' +
       '<span class="org">' + esc(DATA.center.name) + '</span>' +
-      '<span class="num">' + esc(DATA.center.tel) + '</span></div></div>' +
+      '<span class="num">' + esc(DATA.center.tel) + '</span></div>' +
       '<p class="s-src">' + esc(src) + '</p><div class="s-stamp">' + stamp + '</div></div>';
   }
 
