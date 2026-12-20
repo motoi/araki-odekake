@@ -89,7 +89,7 @@
       '<div class="map-body">' +
       '<div class="map-box"><img src="map.svg" alt="庚午北・庚午中・庚午南の道路と線路の地図">' +
       '<div class="map-area" style="left:372px;top:250px">庚午北</div><div class="map-area" style="left:440px;top:510px">庚午中</div><div class="map-area" style="left:270px;top:610px">庚午南</div>' +
-      pins + '<div class="map-north">北<i></i></div><div class="map-here"></div><div class="map-here-label">この病院（' + esc(DATA.hospital.replace('病院', '')) + '）</div>' +
+      pins + '<div class="map-north">北<i></i></div><div class="map-here"></div><div class="map-here-label">' + esc(DATA.hospital.replace('病院', '')) + '</div>' +
       '<div class="map-scale"><i></i>200m　歩いて3〜4分</div></div>' +
       '<div class="fit places-fit"><div class="fit-inner"><div class="places"><div class="places-col">' + list.slice(0, half).map(place).join('') + '</div>' +
       '<div class="places-col">' + list.slice(half).map(place).join('') + nopinHtml + '</div></div></div></div>' +
