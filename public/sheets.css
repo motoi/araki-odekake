@@ -330,3 +330,5 @@
 .s-tel .lab { grid-column: 1 / -1; font-size: 15px; font-weight: 900; }
 .s-tel .org { font-size: 22px; font-weight: 900; }
 .s-tel .num { font-size: 40px; font-weight: 900; letter-spacing: 0.03em; grid-column: 1 / -1; }
+.place-dist { text-align: right; line-height: 1.25; }
+.card-place .a { display: flex; flex-wrap: wrap; column-gap: 14px; } .card-place .a span { white-space: nowrap; }

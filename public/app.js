@@ -25,6 +25,9 @@
     return v.name + (g.venue_inferred ? '※' : '');
   }
   function walkMin(m) { return Math.max(1, Math.round(m / 60)); }
+  // 車の目安：直線距離の1.3倍の道のりを、信号待ちこみで分速300m（時速18km）として
+  function carMin(m) { return Math.max(1, Math.round(m * 1.3 / 300)); }
+  function moveText(m) { return '歩いて約' + walkMin(m) + '分・車で約' + carMin(m) + '分'; }
   var Q = new URLSearchParams(location.search);
   function visible() { return DATA.gatherings.filter(function (g) { return !g.hidden; }); }
   function sourceLine() {
@@ -82,7 +85,7 @@
 
     function place(p) {
       return '<div class="place">' + pinHtml(p.pin, 34) + '<div class="place-main"><div class="place-top"><span class="place-name">' + esc(p.names.join('・')) + '</span>' +
-        (p.dist ? '<span class="place-dist">歩いて約' + walkMin(p.dist) + '分<small>' + p.dist + 'm</small></span>' : '') + '</div>' +
+        (p.dist ? '<span class="place-dist">歩いて約' + walkMin(p.dist) + '分<br>車で約' + carMin(p.dist) + '分</span>' : '') + '</div>' +
         '<div class="place-addr">' + esc(p.addr) + '</div><div class="place-acts">' + p.acts.join('') + '</div></div></div>';
     }
     var half = Math.ceil(list.length / 2);
@@ -100,7 +103,7 @@
       '<div class="fit places-fit"><div class="fit-inner"><div class="places"><div class="places-col">' + list.slice(0, half).map(place).join('') + '</div>' +
       '<div class="places-col">' + list.slice(half).map(place).join('') + nopinHtml + '</div></div></div></div>' +
       '</div>' +
-      foot('はじめて行くときの相談', '出典：' + DATA.center.name + sourceLine() + '、地図は国土地理院。「歩いて約○分」は病院からの直線距離をもとにした目安で、実際の道のりはこれより長くなります。', 1) +
+      foot('はじめて行くときの相談', '出典：' + DATA.center.name + sourceLine() + '、地図は国土地理院。「歩いて約○分」「車で約○分」は病院からの直線距離をもとにした目安です（歩きは分速60m、車は信号待ちを含めて時速18kmほど）。足の具合や道の混み方でもっとかかります。', 1) +
       '</section>';
   }
 
@@ -228,7 +231,7 @@
       return '<div class="card"><div class="card-top"><span class="card-time">' + esc(S.timeText(g)) + '</span>' + feeHtml(g) + '</div>' +
         '<div class="card-name' + (g.name.length > 8 ? ' long' : '') + '">' + esc(g.name) + '</div>' +
         '<div class="card-place">' + (v && v.pin ? pinHtml(v.pin, 32) : '') + '<div><div class="p">' + esc(placeName(g)) + '</div>' +
-        (v && v.dist_m ? '<div class="a">病院から歩いて約' + walkMin(v.dist_m) + '分</div>' : '') + '</div></div>' +
+        (v && v.dist_m ? '<div class="a"><span>歩いて約' + walkMin(v.dist_m) + '分</span><span>車で約' + carMin(v.dist_m) + '分</span></div>' : '') + '</div></div>' +
         (g.desc ? '<div class="card-desc">' + esc(g.desc) + '</div>' : '') + '</div>';
     }).join('');
 
