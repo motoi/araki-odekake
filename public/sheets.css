@@ -358,3 +358,5 @@
 .next-tn, .next-join { font-size: 19px; font-weight: 700; line-height: 1.4; }
 /* 凡例が長くなっても見出しを押し出さないよう、2行に折り返す */
 .s-legend { flex-wrap: wrap; justify-content: flex-end; max-width: 600px; row-gap: 6px; }
+/* 1枚目：場所一覧の左右の列の間をあける (12/20) */
+.places { column-gap: 64px; }
