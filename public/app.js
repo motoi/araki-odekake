@@ -237,7 +237,7 @@
 
     function dayList(label, d) {
       var list = on(d);
-      return '<div class="next-day"><h2 class="td-h">' + label + '<small>' + esc(longDate(d)) + '</small></h2><div class="fit"><div class="fit-inner"><div class="next-list' + (list.length > 5 ? ' compact' : '') + '">' +
+      return '<div class="next-day"><h2 class="td-h">' + label + '<small>' + esc(jpDate(d)) + '</small></h2><div class="fit"><div class="fit-inner"><div class="next-list' + (list.length > 5 ? ' compact' : '') + '">' +
         (list.map(function (g) {
           var v = venueOf(g);
           return '<div class="next"><div class="next-t"><b>' + esc(S.timeText(g)) + '</b>' + feeHtml(g) + '</div>' +

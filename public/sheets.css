@@ -339,3 +339,7 @@
 .s-tel .lab { font-size: 13px; font-weight: 900; }
 .s-tel .org { font-size: 22px; font-weight: 900; white-space: nowrap; }
 .s-tel .num { font-size: 40px; font-weight: 900; line-height: 1.1; white-space: nowrap; }
+/* 3枚目：明日・あさっては見出しの横に日付（（火）の形） */
+.next-day { width: 330px; }
+.next-day .td-h { flex-direction: row !important; align-items: baseline; gap: 10px !important; white-space: nowrap; }
+.next-day .td-h small { font-size: 24px !important; margin-top: 0; }
