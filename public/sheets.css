@@ -318,3 +318,8 @@
 .cards.size-xl .card-name.long { font-size: 38px; } .cards.size-l .card-name.long { font-size: 31px; } .cards.size-m .card-name.long { font-size: 25px; }
 .s-foot .s-stamp { align-self: flex-end; flex-shrink: 0; }
 .next-day .td-h small { font-size: 27px; font-weight: 900; color: var(--green); margin-top: 2px; }
+/* 3枚目：「今日」「明日」は緑、日付は黒で区別する */
+.td-h-big { align-items: baseline; gap: 22px; }
+.td-h-big .lab { font-size: 46px; color: var(--green); }
+.td-h-big .dt { font-size: 34px; color: var(--ink); }
+.next-day .td-h small { color: var(--ink) !important; font-size: 26px !important; }
