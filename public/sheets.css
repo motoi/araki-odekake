@@ -211,3 +211,84 @@
 .wc-t b { font-weight: 900; color: var(--green); }
 .wc-t .free { font-size: 12px; padding: 0 4px; }
 .wc-n { font-size: 15px; font-weight: 700; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ---- 3枚目：今日・明日・あさって、大きな文字（2026-12-20） ---- */
+.sheet[data-sheet="3"] .td-body { gap: 28px; }
+.td-h-big { font-size: 40px; }
+.sheet[data-sheet="3"] .cards { gap: 18px; }
+.sheet[data-sheet="3"] .card { gap: 10px; padding: 18px 22px; border-width: 3px; }
+.cards.size-xl .card-time { font-size: 46px; }
+.cards.size-xl .card-name { font-size: 46px; line-height: 1.2; }
+.cards.size-xl .card-place .p { font-size: 30px; }
+.cards.size-xl .card-place .a { font-size: 24px; }
+.cards.size-xl .card-desc { font-size: 26px; line-height: 1.45; }
+.cards.size-xl .free { font-size: 26px; padding: 2px 14px; }
+.cards.size-xl .fee { font-size: 26px; }
+.cards.size-l .card-time { font-size: 38px; }
+.cards.size-l .card-name { font-size: 38px; line-height: 1.2; }
+.cards.size-l .card-place .p { font-size: 26px; }
+.cards.size-l .card-place .a { font-size: 21px; }
+.cards.size-l .card-desc { font-size: 22px; line-height: 1.45; }
+.cards.size-l .free, .cards.size-l .fee { font-size: 22px; }
+.cards.size-m .card-time { font-size: 30px; }
+.cards.size-m .card-name { font-size: 30px; line-height: 1.2; }
+.cards.size-m .card-place .p { font-size: 22px; }
+.cards.size-m .card-place .a { font-size: 18px; }
+.cards.size-m .card-desc { font-size: 19px; line-height: 1.4; }
+.cards.size-m .free, .cards.size-m .fee { font-size: 19px; }
+.card-place { align-items: center; }
+.card-place .pin { width: 40px; height: 40px; font-size: 21px; }
+.sheet[data-sheet="3"] .td-next { width: 470px; gap: 18px; }
+.next-day { display: flex; flex-direction: column; gap: 8px; }
+.next-day .td-h { font-size: 32px; }
+.sheet[data-sheet="3"] .next-t b { font-size: 28px; }
+.sheet[data-sheet="3"] .next-t .free, .sheet[data-sheet="3"] .next-t .fee { font-size: 20px; }
+.sheet[data-sheet="3"] .next-n { font-size: 28px; line-height: 1.25; }
+.sheet[data-sheet="3"] .next-p { font-size: 21px; }
+.sheet[data-sheet="3"] .next-p .pin { width: 30px; height: 30px; font-size: 16px; }
+.sheet[data-sheet="3"] .next-list.compact .next-n { font-size: 24px; }
+.sheet[data-sheet="3"] .next-list.compact .next-t b { font-size: 24px; }
+.sheet[data-sheet="3"] .next-list.compact .next-p { font-size: 19px; }
+.empty.big { font-size: 30px; line-height: 1.6; }
+
+/* ---- 飾りを減らす：罫線・枠をやめ、余白と文字の大きさで区切る（2026-12-20） ---- */
+.s-head { border-bottom: 0; padding-bottom: 6px; }
+.s-no { background: none; color: var(--green); width: auto; height: auto; font-size: 64px; line-height: 1; }
+.place { border-bottom: 0; padding-bottom: 4px; }
+.places-col { gap: 18px; }
+.nopin { border: 0; padding: 0; }
+.act { background: none; padding: 0; }
+.place-acts { gap: 2px 16px; }
+.witem, .sday, .next { border-bottom: 0; }
+.next-list { border-top: 0; gap: 14px; }
+.next-help { background: none; padding: 0; }
+.card { border: 0; padding: 0 !important; border-radius: 0; }
+.sheet[data-cal] .week { border-left: 0; column-gap: 14px; }
+.wcol { border: 0; padding: 0; gap: 8px; }
+.wcol-h { background: none !important; color: var(--green); margin: 0 0 2px; padding: 0; font-size: 20px; text-align: left; }
+.wcol.sat .wcol-h { color: #2F6690; } .wcol.sun .wcol-h { color: #B4442B; }
+.cal { border: 0; column-gap: 14px; row-gap: 6px; }
+.cal-h { display: none; }
+.cal-c { border: 0; padding: 0 0 4px; min-height: 0; }
+.cal-c.off { background: none; }
+.cal-c.today { background: #FFF6C7; box-shadow: none; border-radius: 8px; padding: 2px 6px 6px; margin: -2px -6px 0; }
+/* 3枚目：今日 | 明日 | あさって の3列。列ごとに収める */
+.sheet[data-sheet="3"] .td-body { flex: 1; min-height: 0; height: auto; gap: 40px; }
+.sheet[data-sheet="3"] .td-today { min-height: 0; }
+.sheet[data-sheet="3"] .td-today > .fit { flex: 1; }
+.next-day { width: 300px; flex-shrink: 0; min-height: 0; }
+.next-day > .fit { flex: 1; }
+.next-day .td-h { font-size: 30px; flex-direction: column; gap: 0; line-height: 1.15; }
+.sheet[data-sheet="3"] .next-t b, .card-time { white-space: nowrap; }
+.card-name, .next-n { word-break: keep-all; overflow-wrap: anywhere; }
+/* 2枚目：文字を大きく */
+.wc-t { font-size: 17px; } .wc-n { font-size: 19px; } .wcol-h { font-size: 24px !important; }
+.cal-d { font-size: 26px; } .cev { font-size: 18px; } .cev .free, .wc-t .free { font-size: 14px; }
+.pin-20 { width: 24px; height: 24px; font-size: 13px; }
+/* 1枚目：住所は省き（地図で場所がわかる）、文字を大きく */
+.place-addr { display: none; }
+.place-name { font-size: 25px; }
+.act { font-size: 19px; } .act .when { font-size: 16px; }
+.place-dist { font-size: 18px; }
+.cal-memo { border: 2px solid var(--rule); border-radius: 10px; padding: 6px 10px; min-height: 120px; }
+.cal-memo b { font-size: 18px; font-weight: 900; color: var(--green); }

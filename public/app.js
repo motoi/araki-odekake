@@ -194,52 +194,58 @@
           return '<div class="cev"><b>' + esc(S.timeText(g).replace(/〜.*/, '〜')) + '</b>' + (v && v.pin ? pinHtml(v.pin, 20) : '') + '<span>' + esc(g.name) + '</span>' + (S.isFree(g) ? '<span class="free">無料</span>' : '') + '</div>';
         }).join('') + '</div>');
     }
-    while ((cells.length - 7) % 7) cells.push('<div class="cal-c off"></div>');
+    // 月末の空いたマスを「みんなからのひとこと」の欄にする（2マス以上あるとき。なければ月初の空きマス）
+    var trail = (7 - (lead + n) % 7) % 7;
+    var memo = function (k) { return '<div class="cal-memo" style="grid-column:span ' + k + '"><b>みんなからのひとこと</b></div>'; };
+    if (trail >= 2) cells.push(memo(trail));
+    else {
+      while ((cells.length - 7) % 7) cells.push('<div class="cal-c off"></div>');
+      if (lead >= 2) cells.splice(7, lead, memo(lead));
+    }
     return cells.join('');
   }
 
   // ---------- 3枚目 今日と明日 ----------
   function sheetToday(date) {
-    var tmr = addDays(date, 1);
     var vis = visible();
-    var todayList = vis.filter(function (g) { return S.occursOn(g, date); }).sort(S.byStart);
-    var tmrList = vis.filter(function (g) { return S.occursOn(g, tmr); }).sort(S.byStart);
+    var on = function (d) { return vis.filter(function (g) { return S.occursOn(g, d); }).sort(S.byStart); };
+    var d1 = addDays(date, 1), d2 = addDays(date, 2);
+    var todayList = on(date);
 
     var n = todayList.length;
-    var rows = n <= 3 ? 1 : n <= 6 ? 2 : 3;
-    var colsN = n > 9 ? 4 : 3;
-    var dense = n > 6;
+    var colsN = n <= 2 ? n || 1 : n <= 4 ? 2 : n <= 9 ? 3 : 4;
+    var rows = Math.max(1, Math.ceil(n / colsN));
+    var size = n <= 4 ? 'xl' : n <= 6 ? 'l' : 'm';
 
     var cards = todayList.map(function (g) {
       var v = venueOf(g);
-      var am = S.minutes(g.start) < 12 * 60 ? '午前' : '午後';
-      return '<div class="card"><div class="card-top"><span class="ampm">' + am + '</span><span class="card-time">' + esc(S.timeText(g)) + '</span>' + feeHtml(g) + '</div>' +
+      return '<div class="card"><div class="card-top"><span class="card-time">' + esc(S.timeText(g)) + '</span>' + feeHtml(g) + '</div>' +
         '<div class="card-name">' + esc(g.name) + '</div>' +
         '<div class="card-place">' + (v && v.pin ? pinHtml(v.pin, 32) : '') + '<div><div class="p">' + esc(placeName(g)) + '</div>' +
-        (v ? '<div class="a">' + esc(v.addr) + (v.dist_m ? '　病院から歩いて約' + walkMin(v.dist_m) + '分' : '') + '</div>' : '') + '</div></div>' +
-        (g.desc ? '<div class="card-desc">' + esc(g.desc) + '</div>' : '') +
-        '<div class="card-rule">' + esc(S.rulesLabel(g)) + '</div>' +
-        '<div class="memo"><b>職員のひとこと（手書きでどうぞ）</b><i></i><i></i></div></div>';
+        (v && v.dist_m ? '<div class="a">病院から歩いて約' + walkMin(v.dist_m) + '分</div>' : '') + '</div></div>' +
+        (g.desc ? '<div class="card-desc">' + esc(g.desc) + '</div>' : '') + '</div>';
     }).join('');
 
-    var next = tmrList.map(function (g) {
-      var v = venueOf(g);
-      return '<div class="next"><div class="next-t"><b>' + esc(S.timeText(g)) + '</b>' + feeHtml(g) + '</div>' +
-        '<div class="next-n">' + esc(g.name) + '</div>' +
-        '<div class="next-p">' + (v && v.pin ? pinHtml(v.pin, 26) : '') + '<span>' + esc(placeName(g)) + (v && v.dist_m ? '　歩いて約' + walkMin(v.dist_m) + '分' : '') + '</span></div>' +
-        '<div class="next-r">' + esc(S.rulesLabel(g)) + '</div></div>';
-    }).join('');
+    function dayList(label, d) {
+      var list = on(d);
+      return '<div class="next-day"><h2 class="td-h">' + label + '<small>' + esc(jpDate(d)) + '</small></h2><div class="fit"><div class="fit-inner"><div class="next-list' + (list.length > 5 ? ' compact' : '') + '">' +
+        (list.map(function (g) {
+          var v = venueOf(g);
+          return '<div class="next"><div class="next-t"><b>' + esc(S.timeText(g)) + '</b>' + feeHtml(g) + '</div>' +
+            '<div class="next-n">' + esc(g.name) + '</div>' +
+            '<div class="next-p">' + (v && v.pin ? pinHtml(v.pin, 26) : '') + '<span>' + esc(placeName(g)) + '</span></div></div>';
+        }).join('') || '<div class="empty">この日はありません。</div>') + '</div></div></div></div>';
+    }
 
     return '<section class="sheet" data-sheet="3">' +
-      head(3, jpDate(date).replace('）', '）') + 'と ' + tmr.getDate() + '日（' + S.DOW[tmr.getDay()] + '）', 'このあと、寄ってみませんか', 'legend', date) +
-      '<div class="fit"><div class="fit-inner" style="height:100%"><div class="td-body">' +
-      '<div class="td-today"><h2 class="td-h">今日　' + esc(jpDate(date)) + '<small>始まる時間の早い順</small></h2>' +
-      (n ? '<div class="cards' + (dense ? ' dense' : '') + '" style="grid-template-columns:repeat(' + colsN + ',minmax(0,1fr));grid-template-rows:repeat(' + rows + ',minmax(0,1fr))">' + cards + '</div>'
-        : '<div class="empty">今日は、おでかけマップに載っている集まりはありません。明日の分をご覧ください。</div>') + '</div>' +
-      '<div class="td-next"><h2 class="td-h">明日　' + esc(jpDate(tmr)) + '</h2><div class="next-list' + (tmrList.length > 5 ? ' compact' : '') + '">' + (next || '<div class="empty">明日はありません。</div>') + '</div>' +
-      '<div class="next-help"><b>場所がわからないときは</b>オレンジの番号は、1枚目の地図の番号と同じです。</div></div>' +
-      '</div></div></div>' +
-      foot('はじめて行くときの相談', '行く前に、センターに電話で確かめてください。出典：' + DATA.center.name + sourceLine() + '。', 3) +
+      head(3, jpDate(date) + 'から3日間', 'このあと、寄ってみませんか', 'legend', date) +
+      '<div class="td-body">' +
+      '<div class="td-today"><h2 class="td-h td-h-big">今日　' + esc(jpDate(date)) + '</h2>' +
+      (n ? '<div class="fit"><div class="fit-inner" style="height:100%"><div class="cards size-' + size + '" style="grid-template-columns:repeat(' + colsN + ',minmax(0,1fr));grid-template-rows:repeat(' + rows + ',minmax(0,1fr))">' + cards + '</div></div></div>'
+        : '<div class="empty big">今日は、おでかけマップに載っている集まりはありません。<br>明日とあさっての分をご覧ください。</div>') + '</div>' +
+      dayList('明日', d1) + dayList('あさって', d2) +
+      '</div>' +
+      foot('はじめて行くときの相談', 'オレンジの番号は1枚目の地図の番号です。行く前に、センターに電話で確かめてください。出典：' + DATA.center.name + sourceLine() + '。', 3) +
       '</section>';
   }
 
@@ -251,7 +257,7 @@
       var have = box.clientHeight;
       if (inner.scrollHeight <= have + 1) return;
       // 縮めると横幅が広がって折り返しが減るので、収まるいちばん大きい倍率を探す
-      var lo = 0.7, hi = 1, i;
+      var lo = 0.5, hi = 1, i;
       for (i = 0; i < 8; i++) {
         var mid = (lo + hi) / 2;
         inner.style.width = (100 / mid) + '%';
