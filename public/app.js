@@ -94,7 +94,7 @@
       '<div class="fit places-fit"><div class="fit-inner"><div class="places"><div class="places-col">' + list.slice(0, half).map(place).join('') + '</div>' +
       '<div class="places-col">' + list.slice(half).map(place).join('') + nopinHtml + '</div></div></div></div>' +
       '</div>' +
-      foot('はじめて行くときの相談', '出典：' + DATA.center.name + sourceLine() + '。道路と線路は国土地理院のベクトルタイルから作成、印の位置は住所から割り出したもの。「歩いて約○分」は病院からの直線距離を1分60mで割ったもので、実際の道のりはこれより長くなります。' + (DATA.notes && DATA.notes.first_visit ? DATA.notes.first_visit : ''), 1) +
+      foot('はじめて行くときの相談', '出典：' + DATA.center.name + sourceLine() + '、地図は国土地理院。「歩いて約○分」は病院からの直線距離をもとにした目安で、実際の道のりはこれより長くなります。', 1) +
       '</section>';
   }
 
