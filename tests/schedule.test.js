@@ -10,7 +10,7 @@ const data = JSON.parse(readFileSync(new URL('../public/data/gatherings.json', i
 const on = (y, m, d) => data.gatherings.filter((g) => S.occursOn(g, new Date(y, m - 1, d))).map((g) => g.id).sort();
 
 test('2026年12月4日（金・第1金曜）の集まり', () => {
-  assert.deepEqual(on(2026, 12, 4), ['kougo-36', 'kougo-38', 'kougo-40', 'kougo-41', 'kusatsu-34', 'kusatsu-35'].sort());
+  assert.deepEqual(on(2026, 12, 4), ['kougo-36', 'kougo-38', 'kougo-40', 'kougo-41', 'kusatsu-34', 'kusatsu-35', 'kusatsu-36'].sort());
 });
 
 test('第3水曜は「みんなで健康づくり」が休みで、かのえフレンドがある', () => {

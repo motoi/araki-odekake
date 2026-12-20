@@ -10,18 +10,18 @@
   {
    "id": "kougo",
    "name": "庚午小学校区おでかけマップ",
-   "edition": "2026-07-02",
-   "url": "https://dohen.or.jp/wp3/wp-content/uploads/2026/04/131a7fc507845cef9c92b7e16e11a22a.pdf"
+   "edition": "2026-12-07",
+   "url": "https://dohen.or.jp/wp3/wp-content/uploads/2026/07/816895780cbc749c8f196ca5b41dcb7d.pdf"
   },
   {
    "id": "kusatsu",
    "name": "草津小学校区おでかけマップ",
-   "edition": "2026-07-02",
-   "url": "https://dohen.or.jp/wp3/wp-content/uploads/2026/04/788c1b7cc31face428c0f5b39d16817b.pdf"
+   "edition": "2026-12-07",
+   "url": "https://dohen.or.jp/wp3/wp-content/uploads/2026/07/ca7ed6ce7c9c4e458cef3ebc1e7b9e4b.pdf"
   }
  ],
  "notes": {
-  "no_pin": "かのえフレンドは庚午南集会所（14）、庚午南サロンはなみずき・庚午南あすなろクラブは元の資料に場所が書かれていません。歩幸会は行き先が毎回変わります。",
+  "no_pin": "歩幸会は行き先が毎回変わります。",
   "first_visit": "老人クラブ（鈴の会・若葉会）への入会が必要な集まりがあります。"
  },
  "venues": [
@@ -363,18 +363,18 @@
    "start": "9:30",
    "end": "11:30",
    "fee": "無料",
-   "desc": "いきいき百歳体操。1部 9:30〜10:30、2部 10:30〜11:30。",
-   "note": "",
+   "desc": "いきいき百歳体操",
+   "note": "1部 9:30〜10:30、2部 10:30〜11:30。",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-02",
-   "name": "（仮称）みどりの家",
+   "name": "みどりの花もよう",
    "venue_id": "v02",
    "venue_inferred": false,
    "rules": [
@@ -388,13 +388,13 @@
    "start": "10:00",
    "end": "11:00",
    "fee": "無料",
-   "desc": "いきいき百歳体操。",
+   "desc": "いきいき百歳体操",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -415,20 +415,20 @@
    "start": "9:00",
    "end": "",
    "fee": "無料",
-   "desc": "公園でのグランドゴルフ。",
+   "desc": "グランドゴルフ",
    "note": "夏は8:30から、冬は9:00から。",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-04",
    "name": "ひまわりラジオ体操",
    "venue_id": "v03",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "weekly",
@@ -441,13 +441,13 @@
    "start": "8:30",
    "end": "",
    "fee": "無料",
-   "desc": "ラジオ体操。第3火曜は体操のあとに軽スポーツ。",
+   "desc": "ラジオ体操　※第3火はラジオ体操後、軽スポーツ",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -467,20 +467,20 @@
    "start": "8:45",
    "end": "",
    "fee": "無料",
-   "desc": "モルックなどの軽いスポーツ（1時間ほど）。",
-   "note": "",
+   "desc": "モルックなど軽スポーツ",
+   "note": "1時間程度。",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-06",
    "name": "民謡クラブ",
    "venue_id": "v04",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "nth",
@@ -491,50 +491,23 @@
      ]
     }
    ],
-   "start": "14:00",
+   "start": "11:00",
    "end": "",
    "fee": "月300円",
-   "desc": "民謡。",
+   "desc": "民謡",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
-   }
-  },
-  {
-   "id": "kougo-07",
-   "name": "リハビリ体操クラブ",
-   "venue_id": "v04",
-   "venue_inferred": true,
-   "rules": [
-    {
-     "type": "nth",
-     "dow": 3,
-     "nth": [
-      1,
-      3
-     ]
-    }
-   ],
-   "start": "13:00",
-   "end": "",
-   "fee": "無料",
-   "desc": "体操。",
-   "note": "",
-   "months_off": [],
-   "hidden": false,
-   "source": {
-    "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-08",
    "name": "カラオケクラブ",
    "venue_id": "v04",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "nth",
@@ -548,38 +521,38 @@
    "start": "13:00",
    "end": "17:00",
    "fee": "月200円",
-   "desc": "カラオケ。",
+   "desc": "カラオケ",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-09",
    "name": "楽話会",
    "venue_id": "v04",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [],
    "start": "10:30",
    "end": "",
    "fee": "1回500円",
-   "desc": "吉崎布教使の訓話。",
-   "note": "年6回。日程は支援センターへ。",
+   "desc": "吉崎布教使の訓話",
+   "note": "年1回。",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-10",
    "name": "童謡クラブ",
    "venue_id": "v04",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "nth",
@@ -592,47 +565,20 @@
    "start": "10:00",
    "end": "",
    "fee": "月100円",
-   "desc": "合唱。",
+   "desc": "合唱",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
-   }
-  },
-  {
-   "id": "kougo-11",
-   "name": "パソコンクラブ",
-   "venue_id": "v04",
-   "venue_inferred": true,
-   "rules": [
-    {
-     "type": "nth",
-     "dow": 4,
-     "nth": [
-      2,
-      4
-     ]
-    }
-   ],
-   "start": "13:00",
-   "end": "",
-   "fee": "月100円",
-   "desc": "パソコン。",
-   "note": "",
-   "months_off": [],
-   "hidden": false,
-   "source": {
-    "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-12",
    "name": "卓球クラブ",
    "venue_id": "v04",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "weekly",
@@ -652,38 +598,38 @@
    "start": "13:00",
    "end": "",
    "fee": "月150円",
-   "desc": "卓球。",
+   "desc": "卓球",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-13",
    "name": "ふれあい茶話会",
    "venue_id": "v04",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [],
    "start": "",
    "end": "",
    "fee": "無料",
-   "desc": "茶話会。",
-   "note": "年3〜4回。日時はその都度。",
+   "desc": "茶話会",
+   "note": "年1回程度。日時に応じて異なる。",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-14",
    "name": "木曜健康クラブ",
    "venue_id": "v04",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "weekly",
@@ -695,20 +641,20 @@
    "start": "10:00",
    "end": "11:00",
    "fee": "月100円",
-   "desc": "いきいき百歳体操。",
+   "desc": "いきいき百歳体操",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-15",
    "name": "にこにこ庚午会",
    "venue_id": "v04",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "weekly",
@@ -720,13 +666,13 @@
    "start": "9:30",
    "end": "10:45",
    "fee": "月100円",
-   "desc": "いきいき百歳体操、かみかみ百歳体操。",
+   "desc": "いきいき百歳体操　かみかみ百歳体操",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -737,14 +683,14 @@
    "rules": [],
    "start": "",
    "end": "",
-   "fee": "行き先により異なる",
-   "desc": "ウォーキング。行き先は希望で決めます（交通費は自分で）。",
-   "note": "年6〜7回。",
+   "fee": "交通費自己負担",
+   "desc": "ウォーキング",
+   "note": "年1回。行先希望による。時間は行先に応じて異なる。",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -763,20 +709,20 @@
    "start": "10:00",
    "end": "11:00",
    "fee": "月1,000円",
-   "desc": "ストレッチ。",
+   "desc": "ストレッチ",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-18",
    "name": "つながりカフェ",
    "venue_id": "v05",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "nth",
@@ -789,13 +735,13 @@
    "start": "13:00",
    "end": "15:30",
    "fee": "1回100円",
-   "desc": "おしゃべり。",
+   "desc": "おしゃべり",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -814,20 +760,20 @@
    "start": "14:00",
    "end": "15:00",
    "fee": "無料",
-   "desc": "いきいき百歳体操、かみかみ百歳体操。",
-   "note": "夏は休みあり。",
+   "desc": "いきいき百歳体操　かみかみ百歳体操　※夏季休みあり",
+   "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-20",
    "name": "縁側サロンひだまり",
    "venue_id": "v06",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "nth",
@@ -841,20 +787,20 @@
    "start": "10:00",
    "end": "12:00",
    "fee": "月100円",
-   "desc": "シナプソロジー、抹茶。",
+   "desc": "シナプソロジー　抹茶",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-21",
    "name": "謡曲クラブ",
    "venue_id": "v06",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "nth",
@@ -868,20 +814,20 @@
    "start": "10:00",
    "end": "",
    "fee": "無料",
-   "desc": "合唱。",
+   "desc": "合唱",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-22",
-   "name": "シニア学習室",
+   "name": "シニア学習会",
    "venue_id": "v06",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "nth",
@@ -894,20 +840,20 @@
    "start": "13:30",
    "end": "",
    "fee": "無料",
-   "desc": "ゲーム、脳トレ、トークタイム。",
+   "desc": "ゲーム、脳トレ　トークタイム",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-23",
    "name": "かのえ こども食堂",
    "venue_id": "v06",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "nth",
@@ -919,14 +865,14 @@
    ],
    "start": "11:30",
    "end": "13:00",
-   "fee": "子ども無料・大人200円",
-   "desc": "食事の提供。",
+   "fee": "子供無料・大人200円",
+   "desc": "食事の提供",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -945,13 +891,13 @@
    "start": "13:00",
    "end": "14:00",
    "fee": "月1,200円",
-   "desc": "ストレッチ。",
+   "desc": "ストレッチ",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -970,20 +916,20 @@
    "start": "10:00",
    "end": "11:00",
    "fee": "月100円",
-   "desc": "いきいき百歳体操。第4月曜は軽スポーツ。",
+   "desc": "いきいき百歳体操　※第４月 軽スポーツ",
    "note": "夏は9:30〜10:30。",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-26",
    "name": "こうご元気クラブ",
    "venue_id": "v07",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "weekly",
@@ -995,13 +941,13 @@
    "start": "13:30",
    "end": "15:00",
    "fee": "月100円",
-   "desc": "いきいき百歳体操、そのほかの体操。",
+   "desc": "いきいき百歳体操　その他様々な体操",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1020,14 +966,14 @@
    ],
    "start": "9:00",
    "end": "12:00",
-   "fee": "800円",
-   "desc": "お弁当づくり。お弁当は持ち帰り。",
+   "fee": "お弁当800円（持ち帰り）",
+   "desc": "お弁当作り",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1047,20 +993,20 @@
    "start": "10:00",
    "end": "12:00",
    "fee": "1回300円",
-   "desc": "サロン。",
+   "desc": "サロン",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-28",
    "name": "住まいと暮らしの保健室",
    "venue_id": "v08",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "weekly",
@@ -1072,20 +1018,20 @@
    "start": "10:00",
    "end": "15:00",
    "fee": "1回300円",
-   "desc": "フラワーアレンジメント、コーヒー、手話講座（手話講座は別料金）。",
+   "desc": "フラワーアレンジメント、コーヒー、手話講座(別料金要）",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-29",
    "name": "健康麻雀の会",
    "venue_id": "v08",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "nth",
@@ -1100,20 +1046,20 @@
    "start": "13:00",
    "end": "16:00",
    "fee": "1回300円",
-   "desc": "麻雀。",
+   "desc": "麻雀",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-30",
-   "name": "オレンジャーひろば（認知症カフェ）",
+   "name": "オレンジャーひろば",
    "venue_id": "v08",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "nth",
@@ -1126,13 +1072,13 @@
    "start": "10:00",
    "end": "13:00",
    "fee": "1回200円",
-   "desc": "認知症カフェ。",
+   "desc": "認知症カフェ",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1151,13 +1097,38 @@
    "start": "10:00",
    "end": "10:45",
    "fee": "無料",
-   "desc": "いきいき百歳体操。",
+   "desc": "いきいき百歳体操",
    "note": "広報紙16号では10:00〜11:00。",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
+   }
+  },
+  {
+   "id": "kougo-45",
+   "name": "こうご広銀百歳体操",
+   "venue_id": "v09",
+   "venue_inferred": false,
+   "rules": [
+    {
+     "type": "weekly",
+     "dows": [
+      2
+     ]
+    }
+   ],
+   "start": "10:00",
+   "end": "10:45",
+   "fee": "無料",
+   "desc": "いきいき百歳体操",
+   "note": "",
+   "months_off": [],
+   "hidden": false,
+   "source": {
+    "pdf": "kougo",
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1176,13 +1147,13 @@
    "start": "13:30",
    "end": "16:00",
    "fee": "1回200円",
-   "desc": "手芸、折り紙、雑巾縫い。",
+   "desc": "手芸、折り紙　雑巾縫い",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1202,20 +1173,20 @@
    "start": "13:30",
    "end": "15:00",
    "fee": "1回500円",
-   "desc": "音楽セラピー、唱歌。",
+   "desc": "音楽セラピー　指導者の下で唱歌を歌う",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-34",
    "name": "のびのびストレッチ",
    "venue_id": "v11",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "weekly",
@@ -1227,20 +1198,20 @@
    "start": "10:00",
    "end": "11:00",
    "fee": "月1,000円",
-   "desc": "ストレッチ。",
+   "desc": "ストレッチ",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-35",
    "name": "桜はつらつ体操",
    "venue_id": "v11",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "weekly",
@@ -1252,20 +1223,20 @@
    "start": "9:30",
    "end": "10:30",
    "fee": "無料",
-   "desc": "いきいき百歳体操、かみかみ百歳体操。",
+   "desc": "いきいき百歳体操　かみかみ百歳体操",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-36",
    "name": "ひまわり百歳体操",
    "venue_id": "v11",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "weekly",
@@ -1277,13 +1248,13 @@
    "start": "9:30",
    "end": "10:30",
    "fee": "無料",
-   "desc": "いきいき百歳体操、かみかみ百歳体操。",
+   "desc": "いきいき百歳体操　かみかみ百歳体操",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1303,7 +1274,7 @@
    "start": "8:30",
    "end": "10:00",
    "fee": "無料",
-   "desc": "公園でのグラウンドゴルフ。",
+   "desc": "グラウンドゴルフ　8月休み",
    "note": "",
    "months_off": [
     8
@@ -1311,7 +1282,7 @@
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1332,13 +1303,13 @@
    "start": "13:30",
    "end": "16:00",
    "fee": "1回100円",
-   "desc": "カラオケ、お茶。",
+   "desc": "カラオケ、お茶",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1357,20 +1328,20 @@
    "start": "14:00",
    "end": "15:30",
    "fee": "1回400円",
-   "desc": "筋力が落ちるのを防ぐ体操。運動の強さは高め。",
+   "desc": "廃用症候群による筋力低下予防体操　※運動強度高め",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-40",
    "name": "頭と体の元気教室",
    "venue_id": "v14",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "weekly",
@@ -1382,20 +1353,20 @@
    "start": "14:00",
    "end": "15:30",
    "fee": "1回400円",
-   "desc": "認知症を防ぐ体操。",
+   "desc": "認知症の予防体操",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-41",
-   "name": "仲よし会",
+   "name": "仲良し会",
    "venue_id": "v14",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "weekly",
@@ -1407,20 +1378,20 @@
    "start": "10:00",
    "end": "12:00",
    "fee": "月100円",
-   "desc": "体操、ストレッチ。",
+   "desc": "体操、ストレッチ",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-42",
    "name": "行庚会",
    "venue_id": "v14",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "weekly",
@@ -1432,20 +1403,20 @@
    "start": "10:00",
    "end": "11:00",
    "fee": "月100円",
-   "desc": "いきいき百歳体操。",
+   "desc": "いきいき百歳体操",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kougo-43",
    "name": "こうご子ども食堂 みんな",
    "venue_id": "v14",
-   "venue_inferred": true,
+   "venue_inferred": false,
    "rules": [
     {
      "type": "nth",
@@ -1457,14 +1428,14 @@
    ],
    "start": "17:00",
    "end": "18:00",
-   "fee": "子ども無料・大人200円",
-   "desc": "食事の提供。",
+   "fee": "子供無料・大人200円",
+   "desc": "食事の提供",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1484,13 +1455,13 @@
    "start": "13:30",
    "end": "15:00",
    "fee": "月200円",
-   "desc": "おしゃべり、お茶。",
+   "desc": "おしゃべり、お茶",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kougo",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1509,13 +1480,13 @@
    "start": "10:00",
    "end": "11:00",
    "fee": "無料",
-   "desc": "いきいき百歳体操、そのほかの体操。",
+   "desc": "いきいき百歳体操　その他体操",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1534,13 +1505,13 @@
    "start": "19:00",
    "end": "20:00",
    "fee": "無料",
-   "desc": "グランドゴルフ。",
-   "note": "夏と冬は休みあり。",
+   "desc": "グランドゴルフ　※夏季・冬季休みあり",
+   "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1560,13 +1531,13 @@
    "start": "10:00",
    "end": "11:30",
    "fee": "1回100円",
-   "desc": "認知症カフェ。",
+   "desc": "認知症カフェ",
    "note": "市の一覧では9:00〜12:30。",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1584,20 +1555,20 @@
    ],
    "start": "9:00",
    "end": "11:00",
-   "fee": "100円",
-   "desc": "いきいき百歳体操。1部 9:00〜10:00、2部 10:00〜11:00。",
-   "note": "元の資料に「偶数月のみ」の記載あり（要確認）。",
+   "fee": "偶数月100円",
+   "desc": "いきいき百歳体操",
+   "note": "1部 9:00〜10:00、2部 10:00〜11:00。",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-05",
    "name": "さわやかクラブ",
-   "venue_id": null,
+   "venue_id": "v19",
    "venue_inferred": false,
    "rules": [
     {
@@ -1611,13 +1582,13 @@
    "start": "13:30",
    "end": "15:00",
    "fee": "1回100円",
-   "desc": "地域の交流、おしゃべり。",
-   "note": "草津東の住民が優先。",
+   "desc": "地域交流、おしゃべり　(草津東の住民優先)",
+   "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1640,40 +1611,13 @@
    "start": "6:30",
    "end": "6:45",
    "fee": "無料",
-   "desc": "ラジオ体操。",
+   "desc": "ラジオ体操",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
-   }
-  },
-  {
-   "id": "kusatsu-07",
-   "name": "サロン「クラブ本町」",
-   "venue_id": "v21",
-   "venue_inferred": false,
-   "rules": [
-    {
-     "type": "nth",
-     "dow": 4,
-     "nth": [
-      2,
-      4
-     ]
-    }
-   ],
-   "start": "13:30",
-   "end": "16:00",
-   "fee": "月100円",
-   "desc": "カラオケ。",
-   "note": "",
-   "months_off": [],
-   "hidden": true,
-   "source": {
-    "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1692,19 +1636,19 @@
    "start": "13:30",
    "end": "15:00",
    "fee": "無料",
-   "desc": "いきいき百歳体操、ラジオ体操。",
-   "note": "夏と冬は休みあり。",
+   "desc": "いきいき百歳体操　ラジオ体操　※夏季・冬季休みあり",
+   "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-09",
    "name": "本町折り紙教室",
-   "venue_id": null,
+   "venue_id": "v21",
    "venue_inferred": false,
    "rules": [
     {
@@ -1718,13 +1662,13 @@
    "start": "13:00",
    "end": "15:00",
    "fee": "1回100円",
-   "desc": "折り紙。",
+   "desc": "折り紙",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1744,19 +1688,19 @@
    "start": "10:30",
    "end": "11:30",
    "fee": "1回100円",
-   "desc": "笑いヨガ。",
+   "desc": "笑いヨガ",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-11",
    "name": "ノルディックウォーキング",
-   "venue_id": null,
+   "venue_id": "v22",
    "venue_inferred": false,
    "rules": [
     {
@@ -1770,19 +1714,19 @@
    "start": "10:30",
    "end": "12:00",
    "fee": "無料",
-   "desc": "ノルディックウォーキング。",
+   "desc": "ノルディックウォーキング",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-12",
-   "name": "イントレ（失禁体操）",
-   "venue_id": null,
+   "name": "イントレ（失禁予防体操）",
+   "venue_id": "v22",
    "venue_inferred": false,
    "rules": [
     {
@@ -1797,19 +1741,19 @@
    "start": "10:30",
    "end": "11:30",
    "fee": "1回500円",
-   "desc": "椅子に座って行う体幹トレーニング。",
+   "desc": "椅子に座って行うコアトレ",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-13",
    "name": "トールペイント教室",
-   "venue_id": null,
+   "venue_id": "v22",
    "venue_inferred": false,
    "rules": [
     {
@@ -1823,19 +1767,19 @@
    "start": "13:30",
    "end": "15:00",
    "fee": "1回1,500円",
-   "desc": "トールペイント。",
+   "desc": "トールペイント",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-14",
    "name": "楽ちゃん百歳体操",
-   "venue_id": null,
+   "venue_id": "v22",
    "venue_inferred": false,
    "rules": [
     {
@@ -1848,19 +1792,19 @@
    "start": "13:30",
    "end": "14:30",
    "fee": "1回100円",
-   "desc": "いきいき百歳体操。",
+   "desc": "いきいき百歳体操",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-15",
    "name": "楽カフェ",
-   "venue_id": null,
+   "venue_id": "v22",
    "venue_inferred": false,
    "rules": [
     {
@@ -1874,13 +1818,13 @@
    "start": "10:30",
    "end": "12:00",
    "fee": "1回100円",
-   "desc": "イベント、カフェ。",
+   "desc": "イベント、カフェ",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1899,13 +1843,13 @@
    "start": "13:30",
    "end": "14:30",
    "fee": "無料",
-   "desc": "いきいき百歳体操。",
-   "note": "マンションの住民のみ。",
+   "desc": "いきいき百歳体操　（マンション住民のみ）",
+   "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1924,13 +1868,13 @@
    "start": "9:45",
    "end": "10:30",
    "fee": "無料",
-   "desc": "いきいき百歳体操、かみかみ百歳体操。",
-   "note": "マンションの住民のみ。",
+   "desc": "いきいき百歳体操　かみかみ百歳体操　（マンション住民のみ）",
+   "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -1954,18 +1898,18 @@
    "start": "6:30",
    "end": "6:45",
    "fee": "無料",
-   "desc": "ラジオ体操。",
+   "desc": "ラジオ体操",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-19",
-   "name": "こども食堂（火曜）",
+   "name": "こども食堂キャロルハウス（火曜）",
    "venue_id": "v26",
    "venue_inferred": false,
    "rules": [
@@ -1980,18 +1924,18 @@
    "start": "17:00",
    "end": "",
    "fee": "中学生まで無料・大人300円",
-   "desc": "カレーライス、うどんなど。",
+   "desc": "カレーライス　うどん等",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-19b",
-   "name": "こども食堂（土曜）",
+   "name": "こども食堂キャロルハウス（土曜）",
    "venue_id": "v26",
    "venue_inferred": false,
    "rules": [
@@ -2006,19 +1950,19 @@
    "start": "11:00",
    "end": "13:30",
    "fee": "中学生まで無料・大人300円",
-   "desc": "カレーライス、うどんなど。",
+   "desc": "カレーライス　うどん等",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-20",
    "name": "わくわくサロン",
-   "venue_id": null,
+   "venue_id": "v26",
    "venue_inferred": false,
    "rules": [
     {
@@ -2032,13 +1976,13 @@
    "start": "10:00",
    "end": "12:00",
    "fee": "1回200円",
-   "desc": "小物づくりなど。昼食あり。",
+   "desc": "小物づくりなど　（昼食あり）",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -2057,19 +2001,19 @@
    "start": "9:30",
    "end": "10:30",
    "fee": "無料",
-   "desc": "いきいき百歳体操、かみかみ百歳体操。",
+   "desc": "いきいき百歳体操　かみかみ百歳体操",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-22",
    "name": "草々げんき会",
-   "venue_id": null,
+   "venue_id": "v27",
    "venue_inferred": false,
    "rules": [
     {
@@ -2082,19 +2026,19 @@
    "start": "13:30",
    "end": "15:00",
    "fee": "月200円",
-   "desc": "いきいき百歳体操。月1回は茶話会。",
+   "desc": "いきいき百歳体操　(月1回茶話会)",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-23",
    "name": "バラ色クラブ",
-   "venue_id": null,
+   "venue_id": "v27",
    "venue_inferred": false,
    "rules": [
     {
@@ -2106,20 +2050,20 @@
    ],
    "start": "13:00",
    "end": "16:00",
-   "fee": "百歳体操のみは無料",
-   "desc": "百歳体操、講師による体操（1回1,000円）。",
+   "fee": "百歳体操のみ無料・1回1,000円",
+   "desc": "いきいき百歳体操　講師による体操",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-24",
    "name": "将棋",
-   "venue_id": null,
+   "venue_id": "v27",
    "venue_inferred": false,
    "rules": [
     {
@@ -2132,13 +2076,13 @@
    "start": "9:00",
    "end": "17:00",
    "fee": "無料",
-   "desc": "将棋好きのための開放日。道具2セット・座布団あり。",
+   "desc": "将棋好きのための開放日、道具2セット・座布団あり",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -2157,19 +2101,19 @@
    "start": "14:00",
    "end": "15:30",
    "fee": "月100円",
-   "desc": "いきいき百歳体操、かみかみ百歳体操。",
+   "desc": "いきいき百歳体操　かみかみ百歳体操",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-26",
    "name": "若葉会カラオケクラブ",
-   "venue_id": null,
+   "venue_id": "v28",
    "venue_inferred": false,
    "rules": [
     {
@@ -2184,13 +2128,13 @@
    "start": "13:00",
    "end": "15:00",
    "fee": "年1,000円",
-   "desc": "カラオケ。",
+   "desc": "カラオケ",
    "note": "老人クラブ（若葉会）への入会が必要。",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -2209,13 +2153,13 @@
    "start": "9:30",
    "end": "11:30",
    "fee": "無料",
-   "desc": "ウォーキング。行き先はその都度。",
-   "note": "",
+   "desc": "ウォーキング",
+   "note": "行先による。",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -2234,19 +2178,19 @@
    "start": "13:15",
    "end": "14:45",
    "fee": "無料",
-   "desc": "体操。",
+   "desc": "体操",
    "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-29",
    "name": "けんこう麻雀サロン373",
-   "venue_id": null,
+   "venue_id": "v29",
    "venue_inferred": false,
    "rules": [
     {
@@ -2259,13 +2203,13 @@
    "start": "12:30",
    "end": "16:30",
    "fee": "1回100円（入会金1,500円）",
-   "desc": "麻雀。",
-   "note": "開く回数が変わることあり。",
+   "desc": "麻雀　※開催回数変更有",
+   "note": "",
    "months_off": [],
    "hidden": true,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -2286,13 +2230,13 @@
    "start": "10:00",
    "end": "11:30",
    "fee": "無料",
-   "desc": "いきいき百歳体操など。",
+   "desc": "第1･5はいきいき百歳体操など",
    "note": "第3水曜は休み。",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -2313,13 +2257,13 @@
    "start": "10:00",
    "end": "11:30",
    "fee": "1回1,000円",
-   "desc": "講師によるストレッチ。",
+   "desc": "第2.4は講師によるストレッチ",
    "note": "第3水曜は休み。",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -2339,19 +2283,19 @@
    "start": "10:00",
    "end": "11:30",
    "fee": "1回100円",
-   "desc": "ラジオ体操、ストレッチ、笑いヨガなど。",
+   "desc": "ラジオ体操　ストレッチ　笑いヨガなど",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-32",
    "name": "庚午南サロンはなみずき",
-   "venue_id": null,
+   "venue_id": "v30",
    "venue_inferred": false,
    "rules": [
     {
@@ -2365,19 +2309,19 @@
    "start": "10:00",
    "end": "11:30",
    "fee": "1回100円",
-   "desc": "遊び、悩み相談、健康相談。",
-   "note": "場所は元の資料に記載なし（庚午南のあたり）。",
+   "desc": "遊び、悩み相談　健康相談",
+   "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
    "id": "kusatsu-33",
-   "name": "庚午南あすなろクラブ",
-   "venue_id": null,
+   "name": "庚午南あすなろクラブ（健康体操）",
+   "venue_id": "v30",
    "venue_inferred": false,
    "rules": [
     {
@@ -2390,13 +2334,13 @@
    "start": "10:00",
    "end": "11:00",
    "fee": "無料",
-   "desc": "いきいき百歳体操。",
-   "note": "場所は元の資料に記載なし（庚午南のあたり）。",
+   "desc": "いきいき百歳体操",
+   "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -2415,13 +2359,13 @@
    "start": "10:00",
    "end": "11:30",
    "fee": "無料",
-   "desc": "いきいき百歳体操。",
+   "desc": "いきいき百歳体操",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
    }
   },
   {
@@ -2441,13 +2385,38 @@
    "start": "9:00",
    "end": "11:00",
    "fee": "年1,000円",
-   "desc": "グランドゴルフ。",
+   "desc": "グランドゴルフ",
    "note": "",
    "months_off": [],
    "hidden": false,
    "source": {
     "pdf": "kusatsu",
-    "edition": "2026-07-02"
+    "edition": "2026-12-07"
+   }
+  },
+  {
+   "id": "kusatsu-36",
+   "name": "西スポ倶楽部",
+   "venue_id": "v32",
+   "venue_inferred": false,
+   "rules": [
+    {
+     "type": "weekly",
+     "dows": [
+      5
+     ]
+    }
+   ],
+   "start": "10:00",
+   "end": "11:00",
+   "fee": "無料",
+   "desc": "いきいき百歳体操",
+   "note": "",
+   "months_off": [],
+   "hidden": false,
+   "source": {
+    "pdf": "kusatsu",
+    "edition": "2026-12-07"
    }
   }
  ],
